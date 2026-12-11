@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpartanSync — BSU Alangilan Campus Peer Utility</title>
+<meta name="description" content="Peer gear lending, tutoring, resource vault and campus chat for Batangas State University – The National Engineering University (Alangilan Campus).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a6192e'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8fafc;--sf:#fff;--sf2:#f1f5f9;--tx:#0f172a;--mu:#5b6b80;--bd:#e2e8f0;--ac:#a6192e;--ach:#8c1426;--ok:#15803d;--wn:#b45309;--on:#fff;--acx:#a6192e;--r1:12px;--r2:8px;--rp:999px;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Noto Sans KR','Noto Sans JP','Noto Sans SC',sans-serif;box-sizing:border-box}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f19;--sf:#141820;--sf2:#1e293b;--tx:#f8fafc;--mu:#94a3b8;--bd:#273449;--ok:#4ade80;--wn:#fbbf24;--acx:#ff8fa0;--sh:none;--mu:#9aa9be}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--sans);min-height:100%;display:flex;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acx);outline-offset:2px}
+h1,h2,h3{margin:0}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.mu{color:var(--mu)}.sm{font-size:12px}
+#sidebar{width:248px;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex:none;position:sticky;top:0;height:100vh}
+.brand{height:64px;padding:0 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.mark{width:28px;height:28px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700}
+.brand b{font-size:16px;letter-spacing:-.02em}
+.campus{padding:12px 20px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--mu)}
+.nav{flex:1;padding:12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.nb{border:0;background:0;padding:10px 12px;display:flex;justify-content:space-between;text-align:left;font-size:13px;font-weight:600;width:100%}
+.nb:hover{background:var(--sf2)}.nb.on{background:var(--ac);color:var(--on)}
+.foot{border-top:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px}
+.ubox{border:1px solid var(--bd);background:var(--sf2);padding:10px;display:flex;align-items:center;gap:10px;text-align:left;width:100%}
+.av{width:34px;height:34px;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+#shell{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{min-height:64px;background:var(--sf);border-bottom:1px solid var(--bd);padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#top h1{font-size:17px}
+#main{flex:1;padding:24px;max-width:1180px;width:100%;margin:0 auto}
+.box{background:var(--sf);border:1px solid var(--bd);padding:20px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);margin:16px 0}
+.kpi{padding:16px;background:var(--sf);display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.kpi .ki{grid-row:1/3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--acx);background:color-mix(in srgb,var(--ac) 12%,transparent)}.kpi .ki svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.kpi label,.kpi b{grid-column:2}
+.kpi label{font-size:12px;color:var(--mu)}.kpi b{display:block;font-size:24px;font-family:var(--mono)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sb{justify-content:space-between}
+.btn{border:1px solid var(--bd);background:var(--sf);padding:8px 14px;font-size:12px;font-weight:600}
+.btn:hover{background:var(--sf2)}.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.pri:hover{background:var(--ach)}
+.btn.dk,.btn.sel{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.in{width:100%;border:1px solid var(--bd);background:var(--bg);padding:8px 12px;font-size:13px}
+.in:focus{outline:0;border-color:var(--ac);background:var(--sf)}
+.ok{color:var(--ok);font-weight:600;font-size:12px}.wn{color:var(--wn);font-weight:600;font-size:12px}.ac{color:var(--acx);font-weight:600;font-size:12px}
+.od{background:var(--ac);color:#fff!important;padding:1px 6px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.55}}
+.dl>div{padding:12px 0;border-bottom:1px solid var(--bd)}.dl>div:last-child{border:0}
+.card{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.cf{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.cw{display:grid;grid-template-columns:270px 1fr;background:var(--sf);border:1px solid var(--bd)}
+.cl{border-right:1px solid var(--bd);max-height:540px;overflow-y:auto}
+.ci{width:100%;border:0;border-bottom:1px solid var(--bd);background:0;padding:12px 14px;text-align:left}.ci.on{background:var(--sf2)}
+.cp{display:flex;flex-direction:column;height:540px;min-width:0}
+.cm{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:8px 12px;border:1px solid var(--bd);background:var(--sf2);align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--ac);border-color:var(--ac);color:var(--on)}
+.q{border-left:3px solid var(--mu);padding:2px 8px;margin-bottom:4px;font-size:11px;opacity:.85}
+.rx{font-size:11px;border:1px solid currentColor;padding:0 5px;margin-right:4px}
+.ma{margin-top:4px;display:flex;gap:2px;opacity:.85}.ma button{border:0;background:0;font-size:12px;padding:0 4px;color:inherit}
+.chips{padding:8px 12px;border-top:1px solid var(--bd);background:var(--bg);display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--sf);padding:4px 10px;font-size:11px;font-weight:600}.chip:hover{border-color:var(--acx);color:var(--acx)}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;place-items:center;padding:16px;z-index:40}#modal.on{display:grid}
+.mc{width:100%;max-width:700px;max-height:88vh;overflow-y:auto;background:var(--sf);border:1px solid var(--bd);padding:24px}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:92vw}#toast.on{opacity:1}
+#mnav{display:none}.back{display:none}
+.nb{border-radius:var(--r2)}.ubox{border-radius:var(--r1)}.mark{border-radius:var(--r2)}.av{border-radius:50%}
+.box{border-radius:var(--r1);box-shadow:var(--sh)}.g4,.cw{border-radius:var(--r1);overflow:hidden}.cw{box-shadow:var(--sh)}
+.btn,.in{border-radius:var(--r2)}.btn{transition:background .15s,border-color .15s}
+.in:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.in[readonly]{background:var(--sf2);color:var(--mu);cursor:not-allowed}
+.mc{border-radius:var(--r1);box-shadow:0 24px 60px rgba(2,6,23,.3)}.mc.lb{max-width:980px}
+.chip,.rx,.pill,.tag{border-radius:var(--rp)}.chip{padding:4px 12px}.rx{padding:0 7px}
+.pill{padding:2px 10px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.tag{background:var(--sf2);color:var(--tx);padding:1px 9px;font-weight:600}
+.msg{border-radius:12px 12px 12px 4px}.msg.me{border-radius:12px 12px 4px 12px}
+#toast{border-radius:var(--rp)}.od{border-radius:6px}.q{border-radius:2px}
+.hero{background:var(--ac);color:#fff;border-radius:var(--r1);padding:22px;margin-bottom:16px;box-shadow:var(--sh)}
+.hero h2{font-size:22px;letter-spacing:-.02em;color:#fff}.hero .av{background:#fff;color:var(--ac);width:54px;height:54px;font-size:17px}
+.hs{font-size:13px;opacity:.92;margin-top:2px}.hq{margin:16px 0 8px;opacity:.96}.hero .vb,.hero .mono{color:#fff}
+.hero .in{background:#fff;color:#0f172a;border-color:#fff}.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}.hero .btn:hover{background:rgba(255,255,255,.26)}.hero .btn.pri{background:#fff;color:var(--ac);border-color:#fff}
+.gl{list-style:none;margin:10px 0 0;padding:0}.gl li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.gl li>div{flex:1;min-width:160px}
+.gn{width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.empty{grid-column:1/-1;text-align:center;padding:36px 20px;border:1px dashed var(--bd);border-radius:var(--r1);background:var(--sf)}.empty svg{width:34px;height:34px;fill:none;stroke:var(--mu);stroke-width:1.6;stroke-linecap:round;margin-bottom:8px}
+.pframe{min-height:170px;border:1px dashed var(--bd);border-radius:var(--r1);display:grid;place-items:center;text-align:center;overflow:hidden;background:var(--sf2);margin-top:8px;padding:8px}.pframe img{width:100%;max-height:300px;object-fit:contain;display:block;border-radius:8px}
+.upill{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--sf);border-radius:var(--rp);padding:4px 12px 4px 4px;font-weight:600;font-size:12px;min-height:40px}.upill:hover{background:var(--sf2)}.upill .av{width:30px;height:30px;font-size:11px}
+.vk{width:16px;height:16px;border-radius:50%;background:var(--ok);color:var(--bg);display:inline-grid;place-items:center;font-size:10px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vb{font-size:10px;font-weight:600;color:var(--ok);border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap;margin:0 2px}
+.bdg{border-radius:999px;background:var(--ac);color:#fff;font:600 10px/16px var(--mono);min-width:16px;height:16px;padding:0 4px;text-align:center;display:inline-block;margin-left:6px}
+.thumb{border-radius:8px;width:48px;height:48px;object-fit:cover;border:1px solid var(--bd);cursor:pointer;background:var(--sf2)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px;cursor:pointer}.ck input{margin-top:2px;accent-color:var(--ac);width:16px;height:16px;flex:none}
+.ni{padding:12px 0;border-bottom:1px solid var(--bd)}.ni:last-child{border:0}.ni.un{font-weight:600}.dot{border-radius:50%;display:inline-block;width:8px;height:8px;background:var(--ac);margin-right:8px}
+.star{font-size:18px;padding:6px 12px}
+.pl{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.pl:hover{color:var(--acx)}
+.cimg{border-radius:8px;display:block;max-width:100%;max-height:200px;margin:4px 0;border:1px solid var(--bd);cursor:pointer}
+.btn.pri .bdg{background:#fff;color:var(--ac)}.ini{display:none}
+.g3{border-radius:var(--r1);overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--sf);border:1px solid var(--bd);margin:12px 0}
+@media(max-width:760px){
+#sidebar{display:none}#main{padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px))}#top{padding:8px 14px}.top-meta{display:none}
+.g2,.g3,.cw{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cl{border-right:0;max-height:none}.msg{max-width:88%}
+.cw.det .cl{display:none}.cw:not(.det) .cp{display:none}
+.cl,.cp{height:calc(100vh - 236px);height:calc(100dvh - 236px - env(safe-area-inset-bottom,0px));min-height:320px}
+.cw.det .cp{height:calc(100vh - 150px);height:calc(100dvh - 150px - env(safe-area-inset-bottom,0px))}
+.back{display:inline-flex;align-items:center;flex:none}.hid-m{display:none}.gl .btn{margin-left:36px}.upill .un{display:none}.upill{padding:4px}
+#mnav{position:fixed;inset:auto 0 0 0;background:var(--sf);border-top:1px solid var(--bd);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px)}
+#mnav button{flex:1;min-width:0;border:0;background:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--mu);padding:8px 2px;min-height:62px;line-height:1.1;position:relative}
+#mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mnav .l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mnav .bdg{position:absolute;top:6px;left:calc(50% + 4px);margin:0}
+#top{flex-wrap:nowrap;min-height:56px}#top h1{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#top .row{flex-wrap:nowrap;flex:none;gap:6px}.lgsel{display:none}#top .btn{min-height:40px;min-width:40px;padding:8px 10px}.acct-u .lbl{display:none}.acct-u .ini{display:inline}
+#mnav button.on{color:var(--acx)}}
+@media print{body *{visibility:hidden!important}#ps,#ps *{visibility:visible!important;color:#0f172a!important;background:#fff!important}#ps{position:fixed!important;inset:0!important;padding:24px!important;border:0!important}}
+</style>
+</head>
+<body>
+<aside id="sidebar" aria-label="Sidebar"></aside>
+<div id="shell"><header id="top"></header><main id="main"></main></div>
+<nav id="mnav" aria-label="Mobile navigation"></nav>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<datalist id="codes"><option value="MATH 401"><option value="CpE 401"><option value="ENGG 402"><option value="CS 121"><option value="ARCH 211"></datalist>
+<script>
+'use strict';
+const OLDK='spartansync_bsu_alangilan_v5',OLDK6='spartansync_bsu_alangilan_v6',OLDK7='spartansync_bsu_alangilan_v7',KEY='spartansync_bsu_alangilan_v8',GK='spartansync_guide_v1',TK='spartansync_theme_v1',LK='spartansync_lang_v1',SK='spartansync_session_v1';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}}};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
+
+/* ---------- i18n: 52 keys x 6 languages ---------- */
+const LANGS=[['en','English'],['tl','Filipino'],['es','Español'],['ko','한국어'],['ja','日本語'],['zh','中文']];
+const KEYS='nd,ng,nt,nv,nc,ns,login,logout,light,dark,greet,fg,ft,kg,kt,kv,kc,lend,post,upload,newmsg,borrow,approve,decline,ret,help,read,dl,print,save,saved,send,exp,imp,reset,savep,gate,Available,Pending,Borrowed,Open,Matched,close,srch,over,del,reply,lang,theme,bio,activity,none'.split(',');
+const RAW={
+en:'Dashboard|Urgent Gear|Peer Tutors & Study|Resource Vault|Campus Chat|Settings & Profile|Log In / Switch Account|Log Out|Light|Dark|Welcome back|Find Urgent Gear|Find Peer Tutor|Available Gear|Open Tutors / Study|Vault Guides|Unread Chats|+ Lend Gear|+ Post Study / Help|+ Upload Resource|+ New Chat|Request to Borrow|Approve|Decline|Mark Returned|I Can Help / Join Session|Read / Open|Download .txt Study Sheet|Print|Save|Saved|Send|Export JSON State|Import JSON|Reset Campus Data|Save Profile|Sign in to access SpartanSync|Available|Pending|Borrowed|Open|Matched|Close|Search...|OVERDUE|Delete|Reply|Language|Theme|Bio|Recent Campus Activity|Nothing here yet.',
+tl:'Dashboard|Gamit Pangklase|Tutor at Aral|Baul ng Aralin|Usapang Kampus|Mga Setting at Profile|Mag-Log In / Palit Account|Mag-Log Out|Maliwanag|Madilim|Maligayang pagbabalik|Maghanap ng Gamit|Maghanap ng Tutor|Magagamit na Gamit|Bukas na Tutor|Mga Gabay|Hindi Nabasa|+ Magpahiram|+ Mag-post ng Aral|+ Mag-upload|+ Bagong Chat|Hilinging Hiramin|Aprubahan|Tanggihan|Naibalik Na|Makakatulong Ako / Sasali|Buksan / Basahin|I-download ang .txt|I-print|I-save|Naka-save|Ipadala|I-export ang JSON|I-import ang JSON|I-reset ang Datos|I-save ang Profile|Mag-sign in upang magamit ang SpartanSync|Magagamit|Naghihintay|Hiniram|Bukas|Nai-match|Isara|Maghanap...|LAGPAS NA|Burahin|Sagutin|Wika|Tema|Bio|Kamakailang Aktibidad|Wala pa rito.',
+es:'Panel|Equipo Urgente|Tutores y Estudio|Archivo de Recursos|Chat del Campus|Ajustes y Perfil|Iniciar / Cambiar Cuenta|Cerrar Sesión|Claro|Oscuro|Bienvenido de nuevo|Buscar Equipo|Buscar Tutor|Equipo Disponible|Tutorías Abiertas|Guías|Chats sin Leer|+ Prestar Equipo|+ Publicar Estudio|+ Subir Recurso|+ Nuevo Chat|Solicitar Préstamo|Aprobar|Rechazar|Marcar Devuelto|Puedo Ayudar / Unirme|Abrir / Leer|Descargar .txt|Imprimir|Guardar|Guardado|Enviar|Exportar JSON|Importar JSON|Reiniciar Datos|Guardar Perfil|Inicia sesión para usar SpartanSync|Disponible|Pendiente|Prestado|Abierto|Emparejado|Cerrar|Buscar...|VENCIDO|Eliminar|Responder|Idioma|Tema|Biografía|Actividad Reciente|Nada por aquí aún.',
+ko:'대시보드|긴급 장비|튜터 및 스터디|자료 보관함|캠퍼스 채팅|설정 및 프로필|로그인 / 계정 전환|로그아웃|라이트|다크|환영합니다|장비 찾기|튜터 찾기|대여 가능 장비|모집 중 스터디|자료 수|안 읽은 채팅|+ 장비 빌려주기|+ 스터디 등록|+ 자료 업로드|+ 새 채팅|대여 요청|승인|거절|반납 완료|도움 주기 / 참여|열기 / 읽기|.txt 다운로드|인쇄|저장|저장됨|전송|JSON 내보내기|JSON 가져오기|데이터 초기화|프로필 저장|SpartanSync에 로그인하세요|대여 가능|대기 중|대여 중|모집 중|매칭됨|닫기|검색...|연체|삭제|답장|언어|테마|소개|최근 캠퍼스 활동|아직 없습니다.',
+ja:'ダッシュボード|緊急機材|チューター・学習|資料アーカイブ|キャンパスチャット|設定とプロフィール|ログイン / アカウント切替|ログアウト|ライト|ダーク|おかえりなさい|機材を探す|チューターを探す|貸出可能な機材|募集中|資料数|未読チャット|+ 機材を貸す|+ 学習を投稿|+ 資料を投稿|+ 新規チャット|借用リクエスト|承認|辞退|返却済みにする|支援する / 参加|開く / 読む|.txt をダウンロード|印刷|保存|保存済み|送信|JSON を書き出す|JSON を読み込む|データを初期化|プロフィール保存|SpartanSyncにログインしてください|貸出可|承認待ち|貸出中|募集中|マッチ済み|閉じる|検索...|期限超過|削除|返信|言語|テーマ|自己紹介|最近の活動|まだありません。',
+zh:'控制台|紧急器材|学伴辅导|资料库|校园聊天|设置与资料|登录 / 切换账号|退出登录|浅色|深色|欢迎回来|查找器材|查找辅导|可借器材|开放辅导|资料总数|未读聊天|+ 出借器材|+ 发布辅导|+ 上传资料|+ 新聊天|申请借用|批准|拒绝|标记归还|我能帮忙 / 加入|打开 / 阅读|下载 .txt|打印|收藏|已收藏|发送|导出 JSON|导入 JSON|重置数据|保存资料|请登录以使用 SpartanSync|可借|待批准|已借出|开放|已匹配|关闭|搜索...|已逾期|删除|回复|语言|主题|简介|最新动态|暂无内容。'};
+const SH={en:'Home|Gear|Tutors|Vault|Chat|Profile',tl:'Home|Gamit|Tutor|Baul|Usap|Profile',es:'Inicio|Equipo|Tutores|Archivo|Chat|Perfil',ko:'홈|장비|튜터|자료|채팅|프로필',ja:'ホーム|機材|学習|資料|チャット|設定',zh:'首页|器材|辅导|资料|聊天|我的'};for(const l in SH)SH[l]=SH[l].split('|');
+const D={};for(const l in RAW){const a=RAW[l].split('|');D[l]={};KEYS.forEach((k,i)=>D[l][k]=a[i])}
+let LANG=D[ls.get(LK)]?ls.get(LK):'en';
+const t=k=>(D[LANG]&&D[LANG][k])||D.en[k]||k;
+
+/* ---------- Campus domain ---------- */
+const COLS=['COE','CAFAD','CICS','CET'];
+const mk=(s,f)=>s.split(',').map(x=>{const[c,n]=x.split(':');return[c,f(n)+' ('+c+')']});
+const PROG={
+COE:mk('BSAE:Aerospace,BSAuE:Automotive,BSBioE:Biomedical,BSCerE:Ceramics,BSChE:Chemical,BSCE:Civil,BSCpE:Computer,BSEE:Electrical,BSECE:Electronics,BSFE:Food,BSGE:Geodetic,BSGeoE:Geological,BSIE:Industrial,BSICE:Instrumentation and Control,BSME:Mechanical,BSMtrE:Mechatronics,BSMetE:Metallurgical,BSNAME:Naval Architecture and Marine,BSPetE:Petroleum,BSSE:Sanitary,BSTSE:Transportation Systems',n=>'BS '+n+' Engineering'),
+CAFAD:[['BSArch','BS Architecture (BSArch)'],['BSID','BS Interior Design (BSID)'],['BFAD-VC','Bachelor of Fine Arts and Design major in Visual Communication (BFAD-VC)']],
+CICS:[['BSCS','BS Computer Science (BSCS)'],['BSIT','BS Information Technology (BSIT)']],
+CET:mk('BAET:Automotive,BCET:Civil,BCompET:Computer,BDET:Drafting,BEET:Electrical,BElexET:Electronics,BFET:Food,BICET:Instrumentation and Control,BMET:Mechanical,BMtrET:Mechatronics,BWFET:Welding and Fabrication',n=>'Bachelor of '+n+' Engineering Technology')};
+const COLLEGES_AND_PROGRAMS=PROG;
+const ZONES=['COE Building Lobby','CICS Building','CAFAD Building / Studios','CET Building','STEAM Library','STEER Hub (FabLab / Open Space)','Main Canteen','Gate 1','Gate 2'];
+const CHIPS=['I’m at STEAM Library','Waiting at COE Lobby','Item returned, thank you!','Heading to STEER Hub'];
+const YEARS=['1st Year','2nd Year','3rd Year','4th Year','5th Year'];
+const EMO=['👍','❤️','😂'];
+
+function seed(){
+const n=Date.now(),H=36e5;
+const fb=(from,stars,txt,ago)=>({from,stars,txt,ctx:'',ts:n-ago*H});
+const ph=(l,c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="320" height="220" fill="${c}"/><text x="160" y="116" font-size="18" text-anchor="middle" fill="#fff" font-family="sans-serif">${l}</text></svg>`);
+const R={'stu-mika':{rating:4.8,reviewsCount:9,onTimeReturns:8,feedback:[fb('stu-minjun',5,'Returned the calculator early, super polite.',27),fb('stu-ana',5,'Great kit, clear handoff.',200)]},
+'stu-ana':{rating:4.9,reviewsCount:12,onTimeReturns:11,feedback:[fb('stu-mika',5,'Reliable lender and a great CS 121 tutor.',40)]},
+'stu-marco':{rating:4.6,reviewsCount:7,onTimeReturns:6,feedback:[fb('stu-ana',5,'Pens came back capped and clean.',90)]},
+'stu-lea':{rating:4.4,reviewsCount:5,onTimeReturns:4,feedback:[fb('stu-ana',4,'A bit late returning the multimeter but communicated well.',60)]},
+'stu-minjun':{rating:4.7,reviewsCount:6,onTimeReturns:6,feedback:[fb('stu-mika',5,'Casio was in perfect shape.',27)]},
+'stu-kenji':{rating:5,reviewsCount:3,onTimeReturns:3,feedback:[]}};
+const P=(id,name,sr,college,program,year,nat,bio,help)=>({id,name,sr,pin:'1234',college,program,year,nat,bio,help,email:sr+'@g.batstate-u.edu.ph',verified:true,...(R[id]||{rating:0,reviewsCount:0,onTimeReturns:0,feedback:[]})});
+return{version:8,lastUser:'stu-mika',done:[],
+tx:[{id:'x1',gid:'g5',item:'USB-C 65W Laptop Charger',ownerId:'stu-ana',borrowerId:'stu-mika',borrowedAt:n-75*6e4,dueAt:n+2*H+45*6e4,returnedAt:0,before:ph('Before · Charger OK','#475569'),after:'',status:'Active',onTime:null},
+{id:'x2',gid:'g1',item:'Casio fx-991ES Plus',ownerId:'stu-minjun',borrowerId:'stu-mika',borrowedAt:n-31*H,dueAt:n-27*H,returnedAt:n-28*H,before:ph('Before · No scratches','#334155'),after:ph('After · Same condition','#15803d'),status:'Returned',onTime:true},
+{id:'x3',gid:'g3',item:'Digital Multimeter (True RMS)',ownerId:'stu-lea',borrowerId:'stu-ana',borrowedAt:n-84*H,dueAt:n-72*H,returnedAt:n-70*H,before:ph('Before · Leads intact','#334155'),after:ph('After · Leads intact','#b45309'),status:'Returned',onTime:false}],
+notifs:[{id:'n1',uid:'stu-mika',txt:'Lea Santos requested your “Arduino Uno R3 + Breadboard Kit”.',ts:n-6e5,read:false,rate:null},
+{id:'n2',uid:'stu-mika',txt:'Ana Cruz approved your request for the “USB-C 65W Laptop Charger”. Meet at CICS Building.',ts:n-75*6e4,read:false,rate:null},
+{id:'n3',uid:'stu-mika',txt:'“Casio fx-991ES Plus” is Available again.',ts:n-28*H,read:true,rate:null},
+{id:'n4',uid:'stu-ana',txt:'Mika Reyes joined your CS 121 study session.',ts:n-5*H,read:true,rate:null}],
+profiles:[
+P('stu-mika','Mika Reyes','23-04192','COE','BSCpE','2nd Year','Batangas, PH','Loves embedded systems.','CpE 401, Logic Circuits'),
+P('stu-ana','Ana Cruz','22-01845','CICS','BSCS','3rd Year','Lipa, PH','Algorithms tutor.','CS 121, MATH 401'),
+P('stu-marco','Marco Villanueva','23-06118','CAFAD','BSArch','3rd Year','Batangas, PH','Studio rat.','ARCH 211, AutoCAD'),
+P('stu-lea','Lea Santos','24-05521','CET','BCompET','1st Year','Tanauan, PH','Bench lab regular.','Circuit Bench, Multimeter'),
+P('stu-minjun','Min-jun Kim','24-08812','COE','BSEE','2nd Year','Seoul, KR','Exchange student.','AC Circuits, MATLAB'),
+P('stu-kenji','Kenji Sato','23-09204','COE','BSMtrE','3rd Year','Osaka, JP','Exchange student.','PLC Ladder, SolidWorks')],
+gear:[
+{id:'g1',name:'Casio fx-991ES Plus',college:'COE',code:'MATH 401',urg:'Needed < 1 hr',ownerId:'stu-minjun',borrowerId:null,zone:'COE Building Lobby',cond:'BSU ID check on handoff.',st:'Available',dur:4,dueAt:0},
+{id:'g2',name:'Arduino Uno R3 + Breadboard Kit',college:'COE',code:'CpE 401',urg:'For Next Lab',ownerId:'stu-mika',borrowerId:'stu-lea',zone:'STEER Hub (FabLab / Open Space)',cond:'Includes 40 jumper wires.',st:'Pending',dur:24,dueAt:0},
+{id:'g3',name:'Digital Multimeter (True RMS)',college:'CET',code:'BCompET LAB',urg:'For Next Lab',ownerId:'stu-lea',borrowerId:null,zone:'CET Building',cond:'Confirm dial setting before probing.',st:'Available',dur:12,dueAt:0},
+{id:'g4',name:'T-Square (36") & Staedtler Technical Pens',college:'CAFAD',code:'ARCH 211',urg:'Needed < 1 hr',ownerId:'stu-marco',borrowerId:null,zone:'CAFAD Building / Studios',cond:'Recap pens tightly.',st:'Available',dur:6,dueAt:0},
+{id:'g5',name:'USB-C 65W Laptop Charger',college:'CICS',code:'CS 121',urg:'Needed < 1 hr',ownerId:'stu-ana',borrowerId:'stu-mika',zone:'CICS Building',cond:'Same-day return before 6 PM.',st:'Borrowed',dur:4,dueAt:n+2*H+45*6e4,txId:'x1'}],
+tutors:[
+{id:'t1',kind:'1-on-1 Urgent Help',college:'COE',code:'MATH 401',subj:'Differential Calculus — Related Rates',desc:'Quiz at 4 PM. Need a 20-minute walkthrough on cone/cylinder rate equations.',authorId:'stu-minjun',sched:'Today 2:30 PM',zone:'COE Building Lobby',st:'Open',joined:[]},
+{id:'t2',kind:'Group Study',college:'CICS',code:'CS 121',subj:'Data Structures — AVL Trees & BFS/DFS',desc:'Whiteboard dry-run before Friday practicals.',authorId:'stu-ana',sched:'Thu 4:00 PM',zone:'STEAM Library',st:'Matched',joined:['stu-mika']},
+{id:'t3',kind:'1-on-1 Urgent Help',college:'CAFAD',code:'ARCH 211',subj:'Architectural Design — 2-Point Perspective',desc:'Checking vanishing point alignment on a 20x30 plate.',authorId:'stu-marco',sched:'Today 5:00 PM',zone:'CAFAD Building / Studios',st:'Open',joined:[]},
+{id:'t4',kind:'Group Study',college:'COE',code:'ENGG 402',subj:'Engineering Drawing — Orthographic Views',desc:'Third-angle projection practice with CpE and CET students.',authorId:'stu-mika',sched:'Fri 1:30 PM',zone:'STEER Hub (FabLab / Open Space)',st:'Open',joined:[]}],
+vault:[
+{id:'v1',college:'COE',code:'MATH 401',type:'Formula Sheet',title:'Derivative & Related Rates Formula Sheet',authorId:'stu-minjun',sum:'Chain rule, implicit differentiation and the 4-step related rates protocol.',body:'MATH 401 FORMULA SHEET — BSU ALANGILAN (COE)\n\n1. Power rule: d/dx[u^n] = n·u^(n-1)·(du/dx)\n2. Inverse tangent: d/dx[arctan u] = (du/dx)/(1+u²)\n3. Implicit differentiation: differentiate both sides, then solve for dy/dx.\n\nRELATED RATES — FOUR STEPS\nSketch and label → write an equation relating the variables → differentiate with respect to t → substitute known values only AFTER differentiating.\n\nCommon trap: substituting a changing quantity (like radius) before differentiating.',url:'https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx',up:['stu-mika'],saved:['stu-mika']},
+{id:'v2',college:'COE',code:'CpE 401',type:'Lab Manual',title:'C Pointers, Arrays & File I/O Lab Notes',authorId:'stu-mika',sum:'Pointer arithmetic, malloc/free safety and fopen modes.',body:'CpE 401 LAB NOTES — BSU ALANGILAN (COE)\n\nPOINTERS\nint x = 42; int *p = &x; *p = 99;  /* x is now 99 */\nArray names decay to pointers: a[i] is the same as *(a+i).\n\nHEAP SAFETY\nAlways check malloc() != NULL, pair every malloc with one free(), and set the pointer to NULL afterwards.\n\nFILE I/O\n"r" read, "w" truncate+write, "a" append. Always fclose() and check fopen() for NULL.',up:['stu-minjun'],saved:[]},
+{id:'v3',college:'CICS',code:'CS 121',type:'Reviewer',title:'Data Structures Big-O & AVL Rotations',authorId:'stu-ana',sum:'Complexity chart plus LL/RR/LR/RL balancing rules.',body:'CS 121 REVIEWER — BSU ALANGILAN (CICS)\n\nCOMPLEXITY\nAVL search/insert/delete: O(log n). BFS/DFS: O(V+E). Array index: O(1).\n\nAVL ROTATIONS\nLL imbalance → single right rotation.\nRR imbalance → single left rotation.\nLR imbalance → rotate left on child, then right on node.\nRL imbalance → rotate right on child, then left on node.\n\nBalance factor = height(left) − height(right); valid values are −1, 0, +1.',up:['stu-mika'],saved:['stu-mika']},
+{id:'v4',college:'CAFAD',code:'ARCH 211',type:'Notes',title:'Perspective & Pen Line-Weight Plate Guide',authorId:'stu-marco',sum:'0.1–0.6 mm pen hierarchy and station point rules.',body:'ARCH 211 PLATE GUIDE — BSU ALANGILAN (CAFAD)\n\nLINE WEIGHTS\n0.60 mm: cut walls\n0.40 mm: mass edges\n0.25 mm: details and furniture\n0.10 mm: grid and construction lines\n\n2-POINT PERSPECTIVE\nPlace the horizon line first, set vanishing points far apart on it, and keep verticals truly vertical. Place the station point so the viewing angle stays under 30° for the main subject.',up:[],saved:[]}],
+threads:[
+{id:'c1',ctx:'USB-C 65W Laptop Charger · CICS Building',ids:['stu-mika','stu-ana'],unread:{'stu-mika':1},msgs:[{id:'m1',sid:'stu-ana',txt:'Ping me when you’re at STEAM Library or CICS Building.',ts:n-9e5,rx:{},re:null}]},
+{id:'c2',ctx:'Arduino Uno R3 + Breadboard Kit · STEER Hub',ids:['stu-mika','stu-lea'],unread:{'stu-mika':1},msgs:[{id:'m2',sid:'stu-lea',txt:'Hi Mika! I requested your Arduino kit for our CET lab tomorrow. Can we meet at STEER Hub?',ts:n-6e5,rx:{},re:null}]}]};}
+
+const BSX=/^[a-z0-9][a-z0-9._-]*@g\.batstate-u\.edu\.ph$/i;
+const A=x=>Array.isArray(x)?x:[];
+const img=x=>typeof x==='string'&&/^data:image\//.test(x)?x:'';
+function clean(p){
+if(!p||typeof p!=='object'||!A(p.profiles).length)return null;
+p.gear=A(p.gear).filter(g=>g&&g.id);p.tutors=A(p.tutors).filter(x=>x&&x.id);p.vault=A(p.vault).filter(v=>v&&v.id);p.threads=A(p.threads).filter(x=>x&&x.id&&A(x.ids).length===2);
+p.profiles=p.profiles.filter(x=>x&&x.id);
+p.gear.forEach(g=>{g.dur=Number(g.dur)||4;g.dueAt=Number(g.dueAt)||0});
+p.tutors.forEach(x=>x.joined=A(x.joined));p.vault.forEach(v=>{v.up=A(v.up);v.saved=A(v.saved)});
+p.threads.forEach(x=>{x.msgs=A(x.msgs).filter(m=>m&&typeof m==='object').map(m=>({...m,txt:String(m.txt||''),img:img(m.img)}));x.unread=x.unread&&typeof x.unread==='object'?x.unread:{}});
+p.profiles.forEach(x=>{x.pin=String(x.pin==null?'':x.pin);x.email=String(x.email||'');x.verified=!!x.verified&&BSX.test(x.email);x.rating=Math.min(5,Math.max(0,Number(x.rating)||0));x.reviewsCount=Math.max(0,parseInt(x.reviewsCount)||0);x.onTimeReturns=Math.max(0,parseInt(x.onTimeReturns)||0);
+x.feedback=A(x.feedback).filter(f=>f&&typeof f==='object').map(f=>({...f,stars:Math.min(5,Math.max(1,Number(f.stars)||1)),txt:String(f.txt||'')}))});
+p.tx=A(p.tx).filter(x=>x&&x.id).map(x=>({...x,borrowedAt:Number(x.borrowedAt)||0,dueAt:Number(x.dueAt)||0,returnedAt:Number(x.returnedAt)||0,before:img(x.before),after:img(x.after),status:x.status==='Returned'?'Returned':'Active',onTime:x.onTime==null?null:!!x.onTime}));
+p.notifs=A(p.notifs).filter(n=>n&&n.id&&n.uid).map(n=>({...n,txt:String(n.txt||''),ts:Number(n.ts)||0,read:!!n.read,rate:n.rate&&n.rate.target&&n.rate.key?n.rate:null}));
+p.done=A(p.done);
+p.gear.forEach(g=>{if(g.st==='Borrowed'&&!p.tx.some(x=>x.id===g.txId)){const x={id:'x'+g.id,gid:g.id,item:g.name,ownerId:g.ownerId,borrowerId:g.borrowerId,borrowedAt:g.dueAt-g.dur*36e5,dueAt:g.dueAt,returnedAt:0,before:'',after:'',status:'Active',onTime:null};p.tx.unshift(x);g.txId=x.id}});
+p.version=8;return p.profiles.length?p:null}
+
+const ld=k=>{try{return clean(JSON.parse(ls.get(k)))}catch{return null}};
+let S=ld(KEY)||ld(OLDK7)||ld(OLDK6)||ld(OLDK)||seed();
+const sv=ss.get(SK);let UID=sv==='none'?null:(sv||S.lastUser||null);
+let TH=ls.get(TK)||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+let UI={v:'dashboard',col:'All',st:'All',q:'',tid:null,modal:false,tab:'switch',reader:null,peer:false,form:null,reply:null,draft:'',rc:0};
+
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{if(!ls.set(KEY,JSON.stringify(S)))toast('Storage full — export JSON and remove some photos')};
+const prof=id=>S.profiles.find(p=>p.id===id);
+const me=()=>prof(UID)||null;
+const $=id=>document.getElementById(id);
+const val=id=>(($(id)||{}).value||'').trim();
+const SRX=/^\d{2}-\d{5}$/;
+function setUser(id){UID=id;ss.set(SK,id||'none');S.lastUser=id;save()}
+function toast(m){const el=$('toast');el.textContent=m;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',2600)}
+function applyTheme(){document.documentElement.dataset.theme=TH;ls.set(TK,TH)}
+const safeUrl=u=>{try{const p=new URL(String(u||'').trim());return/^https?:$/.test(p.protocol)?p.toString():null}catch{return null}};
+const P2=n=>String(n).padStart(2,'0');
+function hms(d){const s=Math.floor(Math.abs(d)/1e3);return`${P2(Math.floor(s/3600))}:${P2(Math.floor(s%3600/60))}:${P2(s%60)}`}
+function timer(due){const d=due-Date.now();return`<span class="mono ac ${d<=0?'od':''}" data-due="${Number(due)}">${d<=0?E(t('over'))+' +':''}${hms(d)}</span>`}
+const initials=n=>String(n).split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
+const hit=(...f)=>{const q=UI.q.trim().toLowerCase();return!q||f.some(x=>String(x||'').toLowerCase().includes(q))};
+const progOpts=(c,sel)=>(PROG[c]||PROG.COE).map(([k,l])=>`<option value="${E(k)}" ${k===sel?'selected':''}>${E(l)}</option>`).join('');
+const colOpts=sel=>COLS.map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
+const zoneOpts=()=>ZONES.map(z=>`<option>${E(z)}</option>`).join('');
+const colBar=()=>`<div class="row">${['All',...COLS].map(c=>`<button class="btn ${UI.col===c?'pri':''}" data-act="col" data-id="${c}">${c}</button>`).join('')}</div>`;
+const filt=()=>!!(UI.q.trim()||UI.col!=='All'||UI.st!=='All'||UI.saved);
+const empty=(what,tip)=>filt()?`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><h3>No ${what} found</h3><p class="mu sm" style="margin:6px 0 14px">${tip||'Try a different search or clear your filters.'}</p><button class="btn pri" data-act="clr">Clear filters</button></div>`:`<p class="mu">${E(t('none'))}</p>`;
+const stCls=s=>(s==='Available'||s==='Open'?'ok':s==='Pending'?'wn':'ac')+' pill';
+
+const vb=p=>p&&p.verified?'<span class="vb">✓ Verified BSU-Alangilan</span>':'';
+const rt=p=>p&&p.id?`<span class="mono sm" title="Reliability: ${p.onTimeReturns||0} on-time returns">★ ${p.reviewsCount?Number(p.rating).toFixed(1)+' ('+p.reviewsCount+')':'New'}</span>`:'';
+const nm=p=>p&&p.id?`<b class="pl" role="button" tabindex="0" data-act="prof" data-id="${E(p.id)}">${E(p.name)}</b>`:p?`<b>${E(p.name)}</b>`:'';
+const who=p=>p?`${nm(p)} ${vb(p)} ${rt(p)}`:'';
+function lookupHtml(v){if(!v)return'';if(!SRX.test(v))return'<p class="sm mu" style="margin:10px 0 0">Enter the full SR-Code as XX-XXXXX.</p>';
+const p=S.profiles.find(x=>x.sr===v&&x.verified);
+if(p&&p.id===UID)return'<p class="sm mu" style="margin:10px 0 0">That is your own SR-Code.</p>';
+if(!p)return`<p class="wn" style="margin:10px 0 0">No verified BSU-Alangilan student found with SR-Code ${E(v)}</p>`;
+return`<div class="box" style="margin:12px 0 0;background:var(--sf2)"><div class="row sb"><div>${nm(p)} · <span class="mono ac">${E(p.college)}</span> · ${E(p.program)} · ${rt(p)} ${vb(p)}</div><button class="btn pri" data-act="newth" data-id="${E(p.id)}">Start Chat</button></div></div>`}
+const GS=()=>ls.get(GK)||'open';
+const ico=k=>`<span class="ki"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span>`;
+function guide(){const g=GS();if(g==='off')return`<div class="row" style="margin:12px 0"><button class="btn" data-act="gon">? How SpartanSync works</button></div>`;
+const st=[['BSU GSuite verification','Sign up with your @g.batstate-u.edu.ph email and a 6-digit code.','Try it','reg'],['Checklist & condition photos','Every borrow and return keeps a checklist and before/after photos.','Open loans','loans'],['Live return timers & alerts','Countdowns on active loans, plus bell alerts at 1 hour and overdue.','Open alerts','notif'],['Peer reliability ratings','Rate after each return or session; check a card before you lend.','View my card','rate']];
+return`<div class="box" style="padding:14px 20px"><div class="row sb"><h3>How SpartanSync works</h3><div class="row"><button class="btn" data-act="gmin" aria-expanded="${g!=='min'}">${g==='min'?'Expand':'Collapse'}</button><button class="btn" data-act="goff" aria-label="Dismiss guide">✕</button></div></div>${g==='min'?'':`<ol class="gl">${st.map(([h,d,b,j],i)=>`<li><span class="gn">${i+1}</span><div><b>${h}</b><div class="sm mu">${d}</div></div><button class="btn" data-act="gj" data-id="${j}">${b}</button></li>`).join('')}</ol>`}</div>`}
+const gtabs=u=>{const n=S.tx.filter(x=>x.status==='Active'&&(x.ownerId===u.id||x.borrowerId===u.id)).length,L=UI.gt==='loans';return`<div class="row" style="margin-bottom:16px"><button class="btn ${L?'':'pri'}" data-act="gt" data-id="browse">Browse Gear</button><button class="btn ${L?'pri':''}" data-act="gt" data-id="loans">My Loans & History${n?`<span class="bdg">${n}</span>`:''}</button></div>`};
+const pendBox=u=>{const L=S.gear.filter(g=>g.st==='Pending'&&(g.ownerId===u.id||g.borrowerId===u.id));return L.length?`<div class="box"><h3 style="margin-bottom:6px">Pending Requests</h3><div class="dl">${L.map(g=>{const own=g.ownerId===u.id,o=prof(own?g.borrowerId:g.ownerId);return`<div class="row sb"${UI.hl===g.id?' style="border-left:3px solid var(--ac);padding-left:10px"':''}><div><b>${E(g.name)}</b><div class="sm mu">${own?'Requested by':'Owner'}: ${who(o)}</div></div>${own?`<div class="row"><button class="btn pri" data-act="approve" data-id="${E(g.id)}">${E(t('approve'))}</button><button class="btn" data-act="decline" data-id="${E(g.id)}">${E(t('decline'))}</button></div>`:`<span class="wn">${E(t('Pending'))}</span>`}</div>`}).join('')}</div></div>`:''};
+const ago=ts=>{const m=Math.floor((Date.now()-ts)/6e4);return m<1?'now':m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'};
+const fmt=ts=>ts?new Date(ts).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+function notify(uid,txt,rate){if(!uid||!prof(uid))return;S.notifs.unshift({id:'n'+Date.now()+Math.random().toString(36).slice(2,5),uid,txt,ts:Date.now(),read:false,rate:rate||null});S.notifs=S.notifs.slice(0,300)}
+const unr=()=>UID?S.notifs.filter(n=>n.uid===UID&&!n.read).length:0;
+function bellUpd(){const c=$('bellc');if(c){const n=unr();c.textContent=n;c.style.display=n?'':'none'}}
+function checkDue(){const now=Date.now();let ch=0;S.gear.forEach(g=>{if(g.st!=='Borrowed'||!g.dueAt)return;const d=g.dueAt-now;let m='';
+if(d<=0&&!g.nod){g.nod=g.n1=1;m='OVERDUE'}else if(d>0&&d<36e5&&!g.n1){g.n1=1;m='due in under 1 hour'}
+if(m){ch=1;const b=prof(g.borrowerId),o=prof(g.ownerId);notify(g.borrowerId,`⏰ “${g.name}” is ${m}. Please return it to ${o?o.name:'the owner'}.`);notify(g.ownerId,`⏰ “${g.name}” borrowed by ${b?b.name:'a peer'} is ${m}.`)}});
+if(ch){save();bellUpd()}}
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(file)}
+function openRate(target,ctx,key){UI.dlg={type:'rate',target,ctx,key,stars:0,txt:''};render()}
+const RULES=['Show your BSU ID at the meetup so both students can verify identity.','Return the item before the deadline, at the agreed campus zone.','The borrower is responsible for loss or damage and must repair or replace the item.'];
+const CHK={borrow:['I will show my BSU ID on meetup','I will return it before the deadline','I accept responsibility for loss or damage'],
+approve:['Item inspected & functional','All accessories/parts accounted for','Return deadline & meetup zone confirmed'],
+return:['Item returned in the same condition','All accessories/parts returned','Meetup completed at the agreed campus zone']};
+const IC={dashboard:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',gear:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',tutors:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 010 6.4M18 14.3c2.1.7 3.5 2.6 3.5 5.7"/>',vault:'<path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5h16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',settings:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
+const relBox=u=>`<div class="box"><div class="row sb"><h3>Reliability & Verification</h3>${vb(u)}</div><p class="mu sm" style="margin:6px 0 0">${u.email?E(u.email):'No BSU email on file'}${u.verified?'':' · <span class="wn">Unverified</span>'}</p>
+<div class="g3"><div class="kpi"><label>Rating</label><b>★ ${u.reviewsCount?u.rating.toFixed(1):'—'}</b></div><div class="kpi"><label>Reviews</label><b>${u.reviewsCount}</b></div><div class="kpi"><label>On-time returns</label><b>${u.onTimeReturns}</b></div></div>
+<div class="dl">${u.feedback.length?u.feedback.slice(0,5).map(f=>`<div class="sm"><span class="mono ac">${'★'.repeat(f.stars)}</span> ${E(f.txt)||'—'} <span class="mu">— ${E((prof(f.from)||{}).name||'Peer')}${f.ctx?' · '+E(f.ctx):''}</span></div>`).join(''):`<p class="mu sm">No feedback yet.</p>`}</div></div>`;
+const thb=(x,k,l)=>x[k]?`<img class="thumb" src="${E(x[k])}" alt="${l} photo" title="${l} photo" data-act="photo" data-id="${E(x.id)}:${k}">`:`<span class="sm mu">${l}: no photo</span>`;
+const txBox=u=>{const L=S.tx.filter(x=>x.ownerId===u.id||x.borrowerId===u.id);return`<div class="box"><div class="row sb" style="margin-bottom:6px"><h3>Transaction Records</h3><span class="sm mu">${L.filter(x=>x.status==='Active').length} active · ${L.filter(x=>x.status!=='Active').length} returned</span></div><div class="dl">${L.length?L.map(x=>{const o=prof(x.ownerId)||{},b=prof(x.borrowerId)||{};return`<div${UI.hl&&x.gid===UI.hl?' style="border-left:3px solid var(--ac);padding-left:10px"':''}><div class="row sb"><b>${E(x.item)}</b><span class="${x.status==='Active'?'wn':x.onTime?'ok':'ac'}">${x.status==='Active'?'Active loan':x.onTime?'Returned on time':'Returned late'}</span></div>
+<div class="sm mu">Lender: ${E(o.name)} · Borrower: ${E(b.name)} <span class="mono">(${E(b.sr)})</span></div>
+<div class="sm mono mu">Borrowed ${fmt(x.borrowedAt)} · Due ${fmt(x.dueAt)} · Returned ${fmt(x.returnedAt)}</div><div class="row" style="margin-top:6px">${thb(x,'before','Before')}${thb(x,'after','After')}</div></div>`}).join(''):`<p class="mu">${E(t('none'))}</p>`}</div></div>`};
+const photoBlock=(lbl,ph)=>`<div style="margin-top:14px"><div class="row sb"><b class="sm">${E(lbl)}</b><span class="sm ${ph?'ok':'mu'}">${ph?'✓ Photo attached':'Optional · no photo yet'}</span></div><div class="pframe" id="ph-prev">${ph?`<img src="${E(ph)}" alt="${E(lbl)} preview">`:'<span class="sm mu">No photo yet.<br>Photos are compressed to fit on this device.</span>'}</div><div class="row" style="margin-top:8px"><label class="btn" tabindex="0">📷 ${ph?'Retake / replace':'Take or choose photo'}<input type="file" id="ph-in" accept="image/*" style="display:none"></label>${ph?'<button class="btn" data-act="phrm">Remove</button>':''}</div></div>`;
+function dlgHtml(u){const d=UI.dlg,cl=`<button class="btn" data-act="close">${E(t('close'))}</button>`;
+if(d.type==='profile'){const p=prof(d.id);if(!p)return'';const late=S.tx.filter(x=>x.borrowerId===p.id&&x.status==='Returned'&&!x.onTime).length,tot=p.onTimeReturns+late,pct=tot?Math.round(p.onTimeReturns/tot*100)+'%':'—';
+return`<div class="mc"><div class="row sb"><div><h2>${E(p.name)}</h2><div class="row" style="margin-top:4px">${vb(p)} ${rt(p)}</div></div>${cl}</div>
+<p class="mono sm mu" style="margin:10px 0 0">${E(p.sr)} · ${E(p.college)} · ${E(p.program)} · ${E(p.year)}</p>
+<p class="sm" style="margin:4px 0 0">${p.verified?'<span class="ok">✓ Verified @g.batstate-u.edu.ph account</span>':'<span class="wn">Email not verified</span>'}</p>
+${p.bio?`<p class="sm" style="margin:8px 0 0">${E(p.bio)}</p>`:''}${p.help?`<p class="sm mu" style="margin:4px 0 0">Can help with: ${E(p.help)}</p>`:''}
+<div class="g3"><div class="kpi"><label>Rating</label><b>★ ${p.reviewsCount?p.rating.toFixed(1):'—'}</b></div><div class="kpi"><label>Reviews</label><b>${p.reviewsCount}</b></div><div class="kpi"><label>On-time return rate</label><b>${pct}</b></div></div>
+<b class="sm">Recent peer feedback</b><div class="dl">${p.feedback.length?p.feedback.slice(0,5).map(f=>`<div class="sm"><span class="mono ac">${'★'.repeat(f.stars)}</span> ${E(f.txt)||'—'} <span class="mu">— ${E((prof(f.from)||{}).name||'Peer')}</span></div>`).join(''):'<p class="mu sm">No feedback yet.</p>'}</div>
+${p.id!==u.id?`<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="msgsr" data-id="${E(p.id)}">Message via SR-Code</button></div>`:''}</div>`}
+if(d.type==='photo')return`<div class="mc lb"><div class="row sb"><h2 style="font-size:16px">${E(d.title)}</h2>${cl}</div><img src="${E(d.src)}" alt="${E(d.title)}" style="display:block;max-width:100%;max-height:78vh;margin:14px auto 0;object-fit:contain;border-radius:8px"></div>`;
+if(d.type==='notif'){const L=S.notifs.filter(n=>n.uid===u.id).sort((a,b)=>b.ts-a.ts).slice(0,50);
+return`<div class="mc"><div class="row sb"><h2>🔔 Notifications</h2><div class="row"><button class="btn" data-act="nall">Mark all as read</button>${cl}</div></div><div style="margin-top:12px">${L.length?L.map(n=>{const canRate=n.rate&&!S.done.includes(n.rate.key+'|'+u.id);return`<div class="ni ${n.read?'':'un'}"><div class="row sb" style="flex-wrap:nowrap;align-items:flex-start"><span>${n.read?'':'<span class="dot"></span>'}${E(n.txt)}</span><span class="sm mu mono">${E(ago(n.ts))}</span></div><div class="row" style="margin-top:6px">${canRate?`<button class="btn pri" data-act="nopen" data-id="${E(n.id)}">★ Rate now</button>`:''}${n.read?'':`<button class="btn" data-act="nread" data-id="${E(n.id)}">Mark read</button>`}</div></div>`}).join(''):`<p class="mu">${E(t('none'))}</p>`}</div></div>`}
+if(d.type==='rate'){const tp=prof(d.target);if(!tp)return'';
+return`<div class="mc"><div class="row sb"><div><h2>Rate ${E(tp.name)}</h2><div class="sm mu">${E(d.ctx)}</div></div>${cl}</div><div class="row" style="margin:14px 0">${[1,2,3,4,5].map(n=>`<button class="btn star ${d.stars>=n?'pri':''}" data-act="star" data-id="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
+<textarea class="in" id="rate-txt" rows="3" maxlength="200" placeholder="Short feedback — on time? item condition? helpful?">${E(d.txt||'')}</textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">Skip for now</button><button class="btn pri" data-act="rate">Submit Rating</button></div></div>`}
+if(d.type==='check'){const g=owns(S.gear,d.id);if(!g)return'';const M={borrow:['Borrowing Rules & Checklist','Confirm Request',''],approve:['Approve & Hand Off','Approve & Start Timer','Before Handoff Photo'],return:['Confirm Return','Confirm Return','After Return Photo']}[d.mode];
+return`<div class="mc"><div class="row sb"><div><span class="mono sm mu">${E(g.name)} · ${g.dur}h · ${E(g.zone)}</span><h2>${M[0]}</h2></div>${cl}</div>
+<div class="box" style="margin:14px 0"><b class="sm">Campus Borrowing Rules</b><ol class="sm mu" style="margin:6px 0 0;padding-left:18px">${RULES.map(r=>`<li>${E(r)}</li>`).join('')}</ol></div>
+<b class="sm">Checklist</b>${CHK[d.mode].map((l,i)=>`<label class="ck"><input type="checkbox" data-ck="${i}" ${d.chk[i]?'checked':''}><span>${E(l)}</span></label>`).join('')}
+${M[2]?photoBlock(M[2],d.photo):''}
+<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn pri" data-act="dlgok">${M[1]}</button></div></div>`}
+return''}
+function dlBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+
+/* ---------- Threads ---------- */
+function thread(peer,ctx){const u=me();if(!u||peer===u.id||!prof(peer))return null;
+let th=S.threads.find(x=>x.ids.includes(u.id)&&x.ids.includes(peer));
+if(!th){th={id:'c'+Date.now(),ctx:ctx||'Direct Campus Chat',ids:[u.id,peer],unread:{},msgs:[]};S.threads.unshift(th)}else if(ctx)th.ctx=ctx;return th}
+function post(th,txt,re,img){const u=me(),o=th.ids.find(i=>i!==u.id);
+th.msgs.push({id:'m'+Date.now()+Math.random().toString(36).slice(2,5),sid:u.id,txt,ts:Date.now(),rx:{},re:re||null,img:img||''});
+th.unread[o]=(th.unread[o]||0)+1}
+
+/* ---------- Views ---------- */
+function gearList(){const u=me();
+const L=S.gear.filter(g=>(UI.col==='All'||g.college===UI.col)&&(UI.st==='All'||g.st===UI.st)&&hit(g.name,g.code,g.cond,g.college));
+return L.length?L.map(g=>{const own=g.ownerId===u.id,ow=prof(g.ownerId)||{},br=prof(g.borrowerId);
+let act='';
+if(own)act=g.st==='Pending'?`<div class="row"><button class="btn pri" data-act="approve" data-id="${E(g.id)}">${E(t('approve'))}</button><button class="btn" data-act="decline" data-id="${E(g.id)}">${E(t('decline'))}</button></div>`:g.st==='Borrowed'?`<button class="btn" data-act="ret" data-id="${E(g.id)}">${E(t('ret'))}</button>`:`<div class="row sb"><span class="sm mu">Max ${g.dur}h</span><button class="btn" data-act="gdel" data-id="${E(g.id)}">${E(t('del'))}</button></div>`;
+else act=g.st==='Available'?`<button class="btn dk" data-act="borrow" data-id="${E(g.id)}">${E(t('borrow'))}</button>`:`<span class="sm mu">${E(t(g.st))}</span>`;
+return`<div class="box card"><div><div class="row sb"><span class="mono sm mu"><b class="tag">${E(g.college)}</b>${g.code?' · '+E(g.code):''} · ${E(g.urg)}</span><span class="${stCls(g.st)}">${E(t(g.st))}</span></div>
+<h3 style="margin:8px 0 4px">${E(g.name)}</h3><p class="mu" style="margin:0;font-size:13px">${E(g.cond)}</p>
+<p class="sm mu" style="margin:10px 0 0">${who(ow)} <span class="mono">(${E(ow.sr)})</span> · ${E(g.zone)}</p>
+${g.st==='Borrowed'?`<div class="row sb cf"><span class="sm">${who(br)}</span>${timer(g.dueAt)}</div>`:''}
+${g.st==='Pending'&&br?`<div class="cf wn">${who(br)} (${E(br.sr)})</div>`:''}</div><div class="cf">${act}</div></div>`}).join(''):empty('gear')}
+
+function tutorList(){const u=me();
+const L=S.tutors.filter(x=>(UI.col==='All'||x.college===UI.col)&&hit(x.code,x.subj,x.desc,x.kind));
+return L.length?L.map(x=>{const ow=prof(x.authorId)||{},own=x.authorId===u.id,joined=x.joined.includes(u.id),grp=x.kind==='Group Study';
+const act=own?(x.joined.length&&x.st!=='Completed'?`<button class="btn" data-act="tdone" data-id="${E(x.id)}">Complete ✓</button>`:`<span class="sm mu">${x.joined.length} ✓</span>`):joined?`<span class="ok">${E(t('Matched'))}</span>`:(x.st==='Open'||(grp&&x.st!=='Completed'))?`<button class="btn dk" data-act="help" data-id="${E(x.id)}">${E(t('help'))}</button>`:`<span class="sm mu">${E(t(x.st))}</span>`;
+return`<div class="box card"><div><div class="row sb"><span class="mono sm mu"><b class="tag">${E(x.college)}</b> · ${E(x.code)} · ${E(x.kind)}</span><span class="${stCls(x.st)}">${E(t(x.st))}</span></div>
+<h3 style="margin:8px 0 4px">${E(x.subj)}</h3><p class="mu" style="margin:0;font-size:13px">${E(x.desc)}</p></div>
+<div class="row sb cf"><div class="sm mu">${who(ow)} (${E(ow.sr)})<br>${E(x.sched)} · ${E(x.zone)}</div>${act}</div></div>`}).join(''):empty('tutors')}
+
+function vaultList(){const u=me();
+const L=S.vault.filter(v=>(UI.col==='All'||v.college===UI.col)&&hit(v.code,v.title,v.type,v.sum)&&(!UI.saved||v.saved.includes(u.id)));
+return L.length?L.map(v=>`<div class="box card"><div><div class="row sb"><span class="mono sm mu"><b class="tag">${E(v.college)}</b> · ${E(v.code)} · ${E(v.type)}</span><span class="sm mu">${nm(prof(v.authorId))} ${vb(prof(v.authorId))}</span></div>
+<h3 style="margin:8px 0 4px">${E(v.title)}</h3><p class="mu" style="margin:0;font-size:13px">${E(v.sum)}</p></div>
+<div class="row cf"><button class="btn dk" data-act="read" data-id="${E(v.id)}">${E(t('read'))}</button>
+<button class="btn ${v.up.includes(u.id)?'pri':''}" data-act="up" data-id="${E(v.id)}" aria-label="Upvote (${v.up.length})" aria-pressed="${v.up.includes(u.id)}">▲ ${v.up.length}</button>
+<button class="btn ${v.saved.includes(u.id)?'pri':''}" data-act="bm" data-id="${E(v.id)}">${E(v.saved.includes(u.id)?t('saved'):t('save'))}</button></div></div>`).join(''):empty('study sheets','Saved sheets only appear here after you tap Save on a sheet.')}
+
+const toolbar=(formKey,label,ph)=>`<div class="box"><div class="row sb">${colBar()}<div class="row" style="flex:1;justify-content:flex-end"><input class="in" id="srch" style="max-width:260px" value="${E(UI.q)}" placeholder="${E(ph||t('srch'))}" aria-label="${E(t('srch'))}" autocomplete="off"><button class="btn pri" data-act="form" data-id="${formKey}">${E(label)}</button></div></div>
+${formKey==='gear'?`<div class="row cf">${['All','Available','Pending','Borrowed'].map(s=>`<button class="btn ${UI.st===s?'sel':''}" data-act="st" data-id="${s}">${E(s==='All'?'All':t(s))}</button>`).join('')}</div>`:''}${formKey==='vault'?`<div class="row cf"><button class="btn ${UI.saved?'sel':''}" data-act="svd" aria-pressed="${!!UI.saved}">★ Saved only</button></div>`:''}</div>`;
+const fw=(k,inner)=>`<div class="box" id="form-${k}" style="display:${UI.form===k?'block':'none'}">${inner}</div>`;
+
+const VIEW={
+dashboard(u){
+const mine=S.gear.filter(g=>g.st!=='Available'&&(g.ownerId===u.id||g.borrowerId===u.id));
+const ses=S.tutors.filter(x=>x.authorId===u.id||x.joined.includes(u.id));
+const act=[...S.gear.slice(0,2).map(g=>[g.college,'⇄ '+g.name,g.zone]),...S.tutors.slice(0,2).map(x=>[x.college,'✎ '+x.code+' · '+x.subj,x.sched]),...S.vault.slice(0,1).map(v=>[v.college,'▤ '+v.title,v.code])];
+const unread=S.threads.filter(x=>x.ids.includes(u.id)).reduce((a,x)=>a+(x.unread[u.id]||0),0);
+return`<div class="hero"><div class="row" style="flex-wrap:nowrap;gap:14px"><span class="av">${E(initials(u.name))}</span><div style="min-width:0"><h2>${E(t('greet'))}, ${E(u.name.split(' ')[0])}</h2><div class="hs"><span class="mono">${E(u.sr)}</span> · ${E(u.college)} · ${E(u.program)} · ${E(u.year)}</div><div class="row" style="margin-top:8px">${vb(u)} ${rt(u)}</div></div></div>
+<p class="hq">What do you need help with or need to borrow right now?</p>
+<div class="row"><input class="in" id="dash-q" style="flex:1;min-width:200px" placeholder="Casio fx-991, MATH 401, CpE 401, ARCH 211..." aria-label="Search"><button class="btn" data-act="dgear">${E(t('fg'))}</button><button class="btn pri" data-act="dtutor">${E(t('ft'))}</button></div></div>
+${guide()}<div class="g4"><div class="kpi">${ico('gear')}<label>${E(t('kg'))}</label><b>${S.gear.filter(g=>g.st==='Available').length}</b></div><div class="kpi">${ico('tutors')}<label>${E(t('kt'))}</label><b>${S.tutors.filter(x=>x.st==='Open').length}</b></div><div class="kpi">${ico('vault')}<label>${E(t('kv'))}</label><b>${S.vault.length}</b></div><div class="kpi">${ico('chat')}<label>${E(t('kc'))}</label><b class="ac" style="font-size:24px">${unread}</b></div></div>
+<div class="g2"><div class="box"><h3>${E(t('ng'))}</h3><div class="dl">${mine.length?mine.map(g=>`<div class="row sb"><div><b>${E(g.name)}</b><div class="sm mu">${E(g.ownerId===u.id?(prof(g.borrowerId)||{}).name:g.zone)}</div></div>${g.st==='Borrowed'?timer(g.dueAt):g.ownerId===u.id?`<button class="btn pri" data-act="approve" data-id="${E(g.id)}">${E(t('approve'))}</button>`:`<span class="wn">${E(t('Pending'))}</span>`}</div>`).join(''):`<p class="mu">${E(t('none'))}</p>`}</div></div>
+<div class="box"><h3>${E(t('nt'))}</h3><div class="dl">${ses.length?ses.map(x=>`<div class="row sb"><div><span class="mono sm mu">${E(x.college)} · ${E(x.code)}</span><div><b>${E(x.subj)}</b></div><div class="sm mu">${E(x.sched)} · ${E(x.zone)}</div></div><span class="${stCls(x.st)}">${E(t(x.st))}</span></div>`).join(''):`<p class="mu">${E(t('none'))}</p>`}</div></div></div>
+<div class="box"><h3>${E(t('activity'))}</h3><div class="dl">${act.map(a=>`<div class="row sb"><span><span class="mono ac sm">${E(a[0])}</span> ${E(a[1])}</span><span class="sm mu">${E(a[2])}</span></div>`).join('')}</div></div>`},
+gear(u){if(UI.gt==='loans')return gtabs(u)+pendBox(u)+txBox(u);return gtabs(u)+toolbar('gear',t('lend'),t('srch'))+fw('gear',`<h3 style="margin-bottom:12px">${E(t('lend'))}</h3><div class="g2">
+<input class="in" id="gf-name" placeholder="Item name (e.g. Digital Multimeter)" maxlength="80"><select class="in" id="gf-col">${colOpts(u.college)}</select>
+<input class="in mono" id="gf-code" list="codes" placeholder="Subject code (e.g. CpE 401)" maxlength="20"><select class="in" id="gf-urg"><option>Needed &lt; 1 hr</option><option>For Next Lab</option><option>Whole Day</option></select>
+<input class="in mono" id="gf-dur" type="number" min="1" max="72" value="4" aria-label="Duration (hours)" placeholder="Duration (hours)"><select class="in" id="gf-zone">${zoneOpts()}</select></div>
+<input class="in" id="gf-cond" style="margin-top:12px" placeholder="Condition / notes" maxlength="160"><div style="margin-top:12px"><button class="btn pri" data-act="gsave">${E(t('lend'))}</button></div>`)+`<div class="g2" id="results">${gearList()}</div>`},
+tutors(u){return toolbar('tutor',t('post'),'MATH 401, CpE 401, ENGG 402, CS 121...')+fw('tutor',`<h3 style="margin-bottom:12px">${E(t('post'))}</h3><div class="g2">
+<select class="in" id="tf-kind"><option>1-on-1 Urgent Help</option><option>Group Study</option></select><select class="in" id="tf-col">${colOpts(u.college)}</select>
+<input class="in mono" id="tf-code" list="codes" placeholder="Subject code" maxlength="20"><input class="in" id="tf-subj" placeholder="Topic" maxlength="100">
+<input class="in" id="tf-sched" placeholder="Schedule (e.g. Today 4:00 PM)" maxlength="40"><select class="in" id="tf-zone"><option>STEAM Library</option><option>STEER Hub (FabLab / Open Space)</option><option>Online</option>${ZONES.filter(z=>!/STEAM|STEER/.test(z)).map(z=>`<option>${E(z)}</option>`).join('')}</select></div>
+<textarea class="in" id="tf-desc" rows="2" style="margin-top:12px" placeholder="Details..." maxlength="300"></textarea><div style="margin-top:12px"><button class="btn pri" data-act="tsave">${E(t('post'))}</button></div>`)+`<div class="g2" id="results">${tutorList()}</div>`},
+vault(u){return toolbar('vault',t('upload'),'Notes, Lab Manual, Formula Sheet...')+fw('vault',`<h3 style="margin-bottom:12px">${E(t('upload'))}</h3><div class="g2">
+<select class="in" id="vf-col">${colOpts(u.college)}</select><input class="in mono" id="vf-code" list="codes" placeholder="Subject code" maxlength="20">
+<select class="in" id="vf-type"><option>Notes</option><option>Lab Manual</option><option>Formula Sheet</option><option>Reviewer</option></select><input class="in" id="vf-title" placeholder="Title" maxlength="100">
+<input class="in" id="vf-sum" placeholder="One-line summary" maxlength="160"><input class="in mono" id="vf-url" placeholder="Optional link (https://...)" maxlength="300"></div>
+<textarea class="in mono" id="vf-body" rows="6" style="margin-top:12px" placeholder="Study sheet content (plain text / Markdown)..." maxlength="20000"></textarea><div style="margin-top:12px"><button class="btn pri" data-act="vsave">${E(t('upload'))}</button></div>`)+`<div class="g2" id="results">${vaultList()}</div>`},
+chat(u){
+const my=S.threads.filter(x=>x.ids.includes(u.id));const cur=my.find(x=>x.id===UI.tid)||my[0]||null;
+const mob=matchMedia('(max-width:760px)').matches;if(cur&&cur.unread[u.id]&&!(mob&&!UI.det)){cur.unread[u.id]=0;save()}UI.tid=cur?cur.id:null;
+const other=th=>prof(th.ids.find(i=>i!==u.id))||{name:'Peer',college:''};
+const rp=UI.reply!=null&&cur&&cur.msgs[UI.reply];const oth=cur&&other(cur),loan=cur&&S.gear.find(g=>g.st!=='Available'&&((g.ownerId===u.id&&g.borrowerId===oth.id)||(g.ownerId===oth.id&&g.borrowerId===u.id)));
+return`<div class="box row sb ${UI.det&&cur?'hid-m':''}"><b>${E(t('nc'))}</b><button class="btn pri" data-act="peer">${E(t('newmsg'))}</button></div>
+${UI.peer?`<div class="box"><b class="sm">Find a verified student by SR-Code</b><div class="g2" style="margin-top:8px"><input class="in mono" id="lk-sr" placeholder="XX-XXXXX (e.g. 24-05521)" maxlength="8" inputmode="numeric" value="${E(UI.lk||'')}" autocomplete="off" aria-label="SR-Code"><input class="in" id="lk-ctx" placeholder="Topic / context (optional)" maxlength="60"></div><div id="lk-res">${lookupHtml(UI.lk||'')}</div></div>`:''}
+<div class="cw ${UI.det&&cur?'det':''}"><div class="cl">${my.length?my.map(th=>{const o=other(th);return`<button class="ci ${cur&&cur.id===th.id?'on':''}" data-act="th" data-id="${E(th.id)}"><div class="row sb"><b>${E(o.name)} (${E(o.college)})</b>${th.unread[u.id]?`<span class="mono ac">${th.unread[u.id]}</span>`:''}</div><div class="mono sm mu">${E(th.ctx)}</div></button>`}).join(''):`<p class="mu" style="padding:16px">${E(t('none'))}</p>`}</div>
+<div class="cp">${cur?`<div class="row" style="padding:10px 14px;border-bottom:1px solid var(--bd);flex-wrap:nowrap"><button class="btn back" data-act="cback" aria-label="Back to chats">← Chats</button><div style="flex:1;min-width:0">${who(oth)}<div class="mono sm mu">${E(cur.ctx)}</div></div>${loan?`<button class="btn" data-act="loan" data-id="${E(loan.id)}">⇄ ${E(loan.name.slice(0,20))} · ${E(t(loan.st))}</button>`:''}</div>
+<div class="cm" id="msgs">${cur.msgs.map((m,i)=>{const mine=m.sid===u.id,rx=m.rx&&typeof m.rx==='object'?Object.entries(m.rx).filter(([,a])=>A(a).length):[];
+return`<div class="msg ${mine?'me':''}"><div class="sm" style="opacity:.75">${mine?'You':E((prof(m.sid)||{}).name)} · ${E(new Date(Number(m.ts)||0).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}</div>
+${m.re?`<div class="q"><b>${E(m.re.n)}</b>: ${E(m.re.t)}</div>`:''}${m.img?`<img class="cimg" src="${E(m.img)}" alt="Shared photo" data-act="cphoto" data-id="${i}">`:''}${E(m.txt)}
+<div class="ma">${rx.map(([em,a])=>`<span class="rx">${E(em)} ${A(a).length}</span>`).join('')}<button data-act="rp" data-id="${i}" aria-label="${E(t('reply'))}" title="${E(t('reply'))}">↩</button>${EMO.map(em=>`<button data-act="rx" data-id="${i}" data-em="${em}" aria-label="React ${em}">${em}</button>`).join('')}</div></div>`}).join('')}</div>
+<div class="chips">${CHIPS.map(c=>`<button class="chip" data-act="chip" data-id="${E(c)}">${E(c)}</button>`).join('')}</div>
+${rp?`<div class="row sb sm mu" style="padding:6px 12px;border-top:1px solid var(--bd)"><span>↩ ${E((rp.txt||'📷 Photo').slice(0,80))}</span><button class="btn" data-act="rpx" aria-label="Cancel reply">✕</button></div>`:''}
+<div class="row" style="padding:10px;border-top:1px solid var(--bd);flex-wrap:nowrap"><label class="btn" title="Send photo" aria-label="Send photo">📷<input type="file" id="chat-ph" accept="image/*" style="display:none"></label><input class="in" id="chat-in" aria-label="Message" style="flex:1" value="${E(UI.draft)}" placeholder="Write a message..." maxlength="500" autocomplete="off"><button class="btn pri" data-act="send">${E(t('send'))}</button></div>`:`<p class="mu" style="padding:24px">${E(t('none'))}</p>`}</div></div>`},
+settings(u){return`<div class="box"><h3 style="margin-bottom:12px">${E(t('ns'))}</h3><div class="g2">
+<input class="in" id="s-name" value="${E(u.name)}" aria-label="Full Name" maxlength="60"><input class="in mono" id="s-sr" value="${E(u.sr)}" aria-label="SR-Code${u.verified?' (locked)':''}" maxlength="8" ${u.verified?'readonly':''}>${u.verified?`<input class="in mono" value="${E(u.email)}" aria-label="BSU email (locked)" readonly style="grid-column:1/-1"><p class="sm mu" style="grid-column:1/-1;margin:0">🔒 Your SR-Code and BSU email are locked after verification.</p>`:''}
+<select class="in" id="s-col" aria-label="College">${colOpts(u.college)}</select><select class="in" id="s-prog" aria-label="Program">${progOpts(u.college,u.program)}</select>
+<select class="in" id="s-yr" aria-label="Year">${YEARS.map(y=>`<option ${y===u.year?'selected':''}>${y}</option>`).join('')}</select><input class="in" id="s-help" value="${E(u.help||'')}" placeholder="Skills / subjects" maxlength="100"></div>
+<textarea class="in" id="s-bio" rows="2" style="margin-top:12px" placeholder="${E(t('bio'))}" maxlength="200">${E(u.bio||'')}</textarea><div style="margin-top:12px"><button class="btn pri" data-act="setsave">${E(t('savep'))}</button></div></div>
+${relBox(u)}${txBox(u)}<div class="box"><h3 style="margin-bottom:10px">${E(t('lang'))}</h3><div class="row">${LANGS.map(([c,l])=>`<button class="btn ${LANG===c?'pri':''}" data-act="lang" data-id="${c}">${l}</button>`).join('')}</div>
+<h3 style="margin:18px 0 10px">${E(t('theme'))}</h3><div class="row"><button class="btn ${TH==='light'?'pri':''}" data-act="settheme" data-id="light">${E(t('light'))}</button><button class="btn ${TH==='dark'?'pri':''}" data-act="settheme" data-id="dark">${E(t('dark'))}</button></div></div>
+<div class="box"><div class="row"><button class="btn" data-act="export">${E(t('exp'))}</button><label class="btn" tabindex="0">${E(t('imp'))}<input type="file" id="import-file" accept=".json,application/json" style="display:none"></label><button class="btn pri" data-act="reset">${E(t('reset'))}</button></div></div>`}};
+
+function render(){
+const u=me();document.documentElement.lang=LANG;document.documentElement.dataset.theme=TH;
+const af=document.activeElement,fid=af&&af.id,fs=af&&af.selectionStart;
+const unread=u?S.threads.filter(x=>x.ids.includes(u.id)).reduce((a,x)=>a+(x.unread[u.id]||0),0):0;
+const pend=u?S.gear.filter(g=>g.ownerId===u.id&&g.st==='Pending').length:0;
+const NAV=[['dashboard','nd',0],['gear','ng',pend],['tutors','nt',0],['vault','nv',0],['chat','nc',unread],['settings','ns',0]];
+$('sidebar').innerHTML=`<div class="brand"><span class="mark">S</span><b>SpartanSync</b></div><div class="campus">BSU – The National Engineering University<br>Alangilan Campus<div class="mono" style="font-size:11px">COE · CAFAD · CICS · CET</div></div>
+<div class="nav">${NAV.map(([id,k,c])=>`<button class="nb ${UI.v===id?'on':''}" data-act="nav" data-id="${id}"><span>${E(t(k))}</span>${c?`<span class="mono">${c}</span>`:''}</button>`).join('')}</div>
+<div class="foot"><button class="btn" data-act="theme">${E(TH==='dark'?t('light'):t('dark'))}</button><button class="ubox" data-act="auth"><span class="av">${u?E(initials(u.name)):'BS'}</span><span><b style="display:block;font-size:13px">${u?E(u.name):'—'}</b><span class="mono sm mu">${u?E(u.sr+' · '+u.college+' · '+u.program):E(t('login'))}</span></span></button></div>`;
+$('mnav').innerHTML=NAV.map(([id,k,c],i)=>`<button class="${UI.v===id?'on':''}" data-act="nav" data-id="${id}" aria-label="${E(t(k))}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[id]}</svg><span class="l">${E((SH[LANG]||SH.en)[i])}</span>${c?`<span class="bdg">${c}</span>`:''}</button>`).join('');
+$('top').innerHTML=`<h1>${E(t(NAV.find(n=>n[0]===UI.v)[1]))}</h1><div class="top-meta sm mu">${u?`<span class="mono"><b>${E(u.college)}</b> · ${E(u.program)} · ${E(u.sr)}</span> · ${E(u.year)}`:''}</div>
+<div class="row">${u?`<button class="btn" id="bell" data-act="bell" aria-label="Notifications">🔔<span class="bdg" id="bellc" style="${unr()?'':'display:none'}">${unr()}</span></button>`:''}<select class="btn lgsel" id="top-lang" aria-label="${E(t('lang'))}">${LANGS.map(([c,l])=>`<option value="${c}" ${c===LANG?'selected':''}>${c.toUpperCase()} · ${l}</option>`).join('')}</select><button class="btn" data-act="theme" aria-label="${E(t('theme'))}">◐</button>${u?`<button class="upill" data-act="auth" aria-label="Account: ${E(u.name)}. Switch account"><span class="av">${E(initials(u.name))}</span><span class="un">${E(u.name.split(' ')[0])}</span>${u.verified?'<span class="vk" title="Verified BSU-Alangilan" role="img" aria-label="Verified BSU-Alangilan">✓</span>':''}</button>`:`<button class="btn pri" data-act="auth">${E(t('login'))}</button>`}</button></div>`;
+$('main').innerHTML=u?VIEW[UI.v](u):`<div class="box" style="max-width:520px;margin:40px auto;text-align:center"><h2>${E(t('gate'))}</h2><p class="mu">Batangas State University – The National Engineering University (Alangilan Campus)</p><button class="btn pri" data-act="auth">${E(t('login'))}</button></div>`;
+renderModal();
+const ms=$('msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+if(fid&&$(fid)&&/INPUT|TEXTAREA/.test($(fid).tagName)&&$(fid).type!=='file'){$(fid).focus();try{$(fid).setSelectionRange(fs,fs)}catch{}}}
+
+function fsel(el){if(!el||el===document.body)return'';if(el.id)return'#'+el.id;const d=el.dataset||{};if(d.ck!=null)return`[data-ck="${d.ck}"]`;if(d.act)return`[data-act="${d.act}"]`+(d.id!=null?`[data-id="${d.id}"]`:'');return''}
+function renderModal(){const m=$('modal'),was=m.className==='on',af=document.activeElement,inM=was&&m.contains(af),sel=fsel(af);renderModal0();const is=m.className==='on';
+const h=m.querySelector('h2');if(h)h.id='mtitle';const q=(r,sc)=>{try{return sc&&r.querySelector(sc)}catch{return null}};
+if(is&&!was){m._ret=sel;const f=m.querySelector('input:not([type=file]),textarea,select,button');if(f)f.focus()}
+else if(!is&&was){const r=q(document,m._ret);if(r)r.focus()}
+else if(is&&was&&inM&&!m.contains(document.activeElement)){const r=q(m,sel)||m.querySelector('button');if(r)r.focus()}}
+function renderModal0(){
+const m=$('modal'),u=me();
+if(UI.dlg&&u){const h=dlgHtml(u);if(h){const sc=m.firstElementChild?m.firstElementChild.scrollTop:0;m.className='on';m.innerHTML=h;if(m.firstElementChild)m.firstElementChild.scrollTop=sc;return}UI.dlg=null}
+if(UI.reader){const v=S.vault.find(x=>x.id===UI.reader);
+if(v&&u){const ext=safeUrl(v.url);m.className='on';
+m.innerHTML=`<div class="mc"><div class="row sb"><div><span class="mono sm mu">${E(v.college)} · ${E(v.code)} · ${E(v.type)}</span><h2>${E(v.title)}</h2></div><button class="btn" data-act="close">${E(t('close'))}</button></div>
+<div id="ps" style="background:var(--bg);border:1px solid var(--bd);padding:16px;margin:16px 0"><pre class="mono" style="white-space:pre-wrap;margin:0;font-size:12px;line-height:1.7;overflow-wrap:anywhere">${E(v.body)}</pre>${ext?`<div class="cf"><a href="${E(ext)}" target="_blank" rel="noopener noreferrer" style="color:var(--ac);font-weight:600;font-size:12px">${E(ext)}</a></div>`:''}</div>
+<div class="row sb"><div class="row"><button class="btn ${v.up.includes(u.id)?'pri':''}" data-act="up" data-id="${E(v.id)}" aria-label="Upvote (${v.up.length})" aria-pressed="${v.up.includes(u.id)}">▲ ${v.up.length}</button><button class="btn ${v.saved.includes(u.id)?'pri':''}" data-act="bm" data-id="${E(v.id)}">${E(v.saved.includes(u.id)?t('saved'):t('save'))}</button></div>
+<div class="row"><button class="btn" data-act="print">${E(t('print'))}</button><button class="btn pri" data-act="dl">${E(t('dl'))}</button></div></div></div>`;return}
+UI.reader=null}
+if(!UI.modal){m.className='';m.innerHTML='';return}
+m.className='on';
+m.innerHTML=`<div class="mc"><div class="row sb"><h2>${E(t('login'))}</h2><button class="btn" data-act="close">${E(t('close'))}</button></div>
+<div class="row cf" style="margin:12px 0 14px;border-top:0;padding-top:0">${[['switch','1-Click Switch'],['signin','Sign In'],['reg','Register']].map(([k,l])=>`<button class="btn ${UI.tab===k?'pri':''}" data-act="atab" data-id="${k}">${l}</button>`).join('')}</div>
+${UI.tab==='switch'?`<div class="dl" style="border:1px solid var(--bd);padding:0 12px">${S.profiles.map(p=>`<div class="row sb"><div><b>${E(p.name)}</b> ${vb(p)} ${rt(p)} <span class="mono ac">${E(p.college)}</span>${p.nat?` <span class="sm mu">· ${E(p.nat)}</span>`:''}<div class="mono sm mu">${E(p.sr)} · ${E(p.program)} · ${E(p.year)}</div></div>${u&&u.id===p.id?'<span class="ok">Active</span>':`<button class="btn" data-act="sw" data-id="${E(p.id)}">Switch</button>`}</div>`).join('')}</div>${u?`<div class="row sb" style="margin-top:12px"><button class="btn" data-act="logout">${E(t('logout'))}</button></div>`:''}`
+:UI.tab==='signin'?`<div class="g2"><input class="in mono" id="li-sr" placeholder="SR-Code (e.g. 23-04192)" maxlength="8" autocomplete="username"><input class="in mono" id="li-pin" type="password" placeholder="PIN / Password" autocomplete="current-password"></div><p class="sm mu">Seeded accounts use PIN 1234.</p><button class="btn pri" data-act="signin">Sign In</button>`
+:`<div class="g2"><input class="in" id="r-name" placeholder="Full Name" maxlength="60"><input class="in mono" id="r-sr" placeholder="SR-Code (XX-XXXXX)" maxlength="8"><input class="in mono" id="r-email" type="email" placeholder="23-04192@g.batstate-u.edu.ph" maxlength="60" style="grid-column:1/-1" aria-label="BSU GSuite email" autocomplete="email"><input class="in mono" id="r-pin" type="password" placeholder="PIN / Password (4+ chars)" autocomplete="new-password"><select class="in" id="r-col" aria-label="College">${colOpts('COE')}</select><select class="in" id="r-prog" aria-label="Program">${progOpts('COE')}</select><select class="in" id="r-yr" aria-label="Year">${YEARS.map(y=>`<option>${y}</option>`).join('')}</select></div>
+<div class="row" style="margin-top:12px"><button class="btn" data-act="otp">Send verification code</button><span class="sm mu">Only @g.batstate-u.edu.ph accounts are accepted.</span></div><div id="otp-area"></div><div style="margin-top:12px"><button class="btn pri" data-act="reg">Verify & Create Account</button></div>`}</div>`}
+
+/* ---------- Actions ---------- */
+const owns=(c,id)=>c.find(x=>x.id===id);
+const ACTS={
+nav(id){UI.det=false;UI.v=id;UI.saved=false;UI.q='';UI.col='All';UI.st='All';UI.form=null;UI.peer=false;render();scrollTo(0,0)},
+lang(id){if(!D[id])return;LANG=id;ls.set(LK,id);render()},
+theme(){TH=TH==='dark'?'light':'dark';applyTheme();render()},
+settheme(id){TH=id;applyTheme();render()},
+atab(id){UI.tab=id;render()},auth(){UI.modal=true;render()},
+close(){UI.modal=false;UI.reader=null;UI.dlg=null;render()},
+sw(id){setUser(id);UI.modal=false;UI.tid=null;toast('Switched to '+prof(id).name);render()},
+logout(){setUser(null);UI.modal=false;toast('Logged out');render()},
+reset(){if(Date.now()-UI.rc>4000){UI.rc=Date.now();return toast('Tap Reset again to confirm')}
+UI.rc=0;S=seed();setUser(S.lastUser);UI.modal=false;UI.tid=null;save();toast('Campus data reset');render()},
+export(){dlBlob(new Blob([JSON.stringify({...S,profiles:S.profiles.map(({pin,...r})=>r)},null,2)],{type:'application/json'}),'spartansync-state.json');toast('Exported JSON')},
+signin(){const f=S.profiles.find(p=>p.pin&&p.sr===val('li-sr')&&p.pin===val('li-pin'));if(!f)return toast('Invalid SR-Code or PIN');setUser(f.id);UI.modal=false;toast('Signed in as '+f.name);render()},
+otp(){const em=val('r-email').toLowerCase();if(!BSX.test(em))return toast('Use your BSU GSuite email (…@g.batstate-u.edu.ph)');
+if(S.profiles.some(p=>String(p.email).toLowerCase()===em))return toast('That email is already registered');
+const code=String(100000+Math.floor(Math.random()*9e5));UI.otp={em,code,exp:Date.now()+6e5};
+$('otp-area').innerHTML=`<div class="box" style="margin:12px 0 0;border-color:var(--ac)"><b class="sm">📧 Simulated inbox · ${E(em)}</b><p class="sm" style="margin:6px 0">Your SpartanSync verification code is <b class="mono">${code}</b> (valid 10 min). Prototype only — no real email is sent.</p><input class="in mono" id="r-otp" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></div>`;toast('Code sent to '+em)},
+reg(){const name=val('r-name'),sr=val('r-sr'),pin=val('r-pin'),em=val('r-email').toLowerCase(),o=UI.otp;
+if(!name||!SRX.test(sr)||pin.length<4)return toast('Enter name, SR-Code (XX-XXXXX) and a 4+ character PIN');
+if(!BSX.test(em))return toast('Use your BSU GSuite email (…@g.batstate-u.edu.ph)');
+if(!o||o.em!==em)return toast('Tap “Send verification code” for this email first');
+if(Date.now()>o.exp)return toast('Code expired — send a new one');
+if(val('r-otp')!==o.code)return toast('Incorrect verification code');
+if(S.profiles.some(p=>p.sr===sr))return toast('That SR-Code is already registered');
+const p={id:'stu-'+Date.now(),name,sr,pin,email:em,verified:true,rating:0,reviewsCount:0,onTimeReturns:0,feedback:[],college:val('r-col'),program:val('r-prog'),year:val('r-yr'),nat:'',bio:'',help:''};
+UI.otp=null;S.profiles.unshift(p);setUser(p.id);UI.modal=false;toast('Welcome, '+name+' — BSU email verified');render()},
+setsave(){const u=me(),name=val('s-name'),sr=u.verified?u.sr:val('s-sr');if(!name||!SRX.test(sr))return toast('Enter a valid name and SR-Code (XX-XXXXX)');
+if(S.profiles.some(p=>p.sr===sr&&p.id!==u.id))return toast('That SR-Code is already registered');
+Object.assign(u,{name,sr,college:val('s-col'),program:val('s-prog'),year:val('s-yr'),help:val('s-help'),bio:val('s-bio')});save();toast('Profile saved');render()},
+dgear(){UI.q=val('dash-q');UI.v='gear';UI.col='All';render()},dtutor(){UI.q=val('dash-q');UI.v='tutors';UI.col='All';render()},
+col(id){UI.col=id;render()},st(id){UI.st=id;render()},
+form(id){UI.form=UI.form===id?null:id;const f=$('form-'+id);if(f)f.style.display=UI.form===id?'block':'none'},
+gsave(){const u=me(),name=val('gf-name'),dur=Number(val('gf-dur'));if(!name)return toast('Enter the item name');if(!(dur>=1&&dur<=72))return toast('Duration must be 1–72 hours');
+S.gear.unshift({id:'g'+Date.now(),name,college:val('gf-col'),code:val('gf-code').toUpperCase(),urg:$('gf-urg').value,ownerId:u.id,borrowerId:null,zone:val('gf-zone'),cond:val('gf-cond')||'BSU ID check on handoff.',st:'Available',dur,dueAt:0});UI.form=null;save();toast('Gear listed');render()},
+borrow(id){const u=me(),g=owns(S.gear,id);if(!g||g.st!=='Available'||g.ownerId===u.id)return;UI.dlg={type:'check',mode:'borrow',id,chk:[0,0,0],photo:''};render()},
+approve(id){const u=me(),g=owns(S.gear,id);if(!g||g.ownerId!==u.id||g.st!=='Pending')return;UI.dlg={type:'check',mode:'approve',id,chk:[0,0,0],photo:''};render()},
+ret(id){const u=me(),g=owns(S.gear,id);if(!g||g.ownerId!==u.id||g.st!=='Borrowed')return;UI.dlg={type:'check',mode:'return',id,chk:[0,0,0],photo:''};render()},
+decline(id){const u=me(),g=owns(S.gear,id);if(!g||g.ownerId!==u.id)return;const th=thread(g.borrowerId,`${g.name} · ${g.zone}`);if(th)post(th,`Sorry, I can’t lend “${g.name}” right now.`);notify(g.borrowerId,`${u.name} declined your request for “${g.name}”.`);g.st='Available';g.borrowerId=null;g.dueAt=0;save();toast('Request declined');render()},
+dlgok(){const d=UI.dlg,u=me();if(!d||d.type!=='check')return;if(d.chk.filter(Boolean).length<3)return toast('Please tick every checklist item first');
+const g=owns(S.gear,d.id);if(!g)return;const now=Date.now();
+if(d.mode==='borrow'){if(g.st!=='Available')return;g.st='Pending';g.borrowerId=u.id;const th=thread(g.ownerId,`${g.name} · ${g.zone}`);post(th,`Hi! I’d like to borrow “${g.name}” for ${g.dur}h at ${g.zone}. I accept the borrowing rules.`);notify(g.ownerId,`${u.name} requested to borrow “${g.name}”.`);UI.dlg=null;UI.tid=th.id;UI.det=true;UI.v='chat';save();toast('Borrow requested — chat opened');render()}
+else if(d.mode==='approve'){if(g.st!=='Pending')return;g.st='Borrowed';g.dueAt=now+g.dur*36e5;g.n1=0;g.nod=0;
+const x={id:'x'+now,gid:g.id,item:g.name,ownerId:g.ownerId,borrowerId:g.borrowerId,borrowedAt:now,dueAt:g.dueAt,returnedAt:0,before:d.photo||'',after:'',status:'Active',onTime:null};S.tx.unshift(x);g.txId=x.id;
+const th=thread(g.borrowerId,`${g.name} · ${g.zone}`);if(th)post(th,`Approved! Meet at ${g.zone}. Please return within ${g.dur}h.`);notify(g.borrowerId,`${u.name} approved “${g.name}”. Meet at ${g.zone} and return within ${g.dur}h.`);UI.dlg=null;save();toast('Approved — timer started');render()}
+else if(d.mode==='return'){if(g.st!=='Borrowed')return;const x=S.tx.find(y=>y.id===g.txId)||S.tx.find(y=>y.gid===g.id&&y.status==='Active'),bid=g.borrowerId,b=prof(bid);
+if(x){x.returnedAt=now;x.after=d.photo||'';x.status='Returned';x.onTime=now<=x.dueAt;if(b&&x.onTime)b.onTimeReturns++}
+const th=thread(bid,`${g.name} · ${g.zone}`);if(th)post(th,`Marked as returned: “${g.name}”. Thank you!`);
+g.st='Available';g.borrowerId=null;g.dueAt=0;g.n1=0;g.nod=0;g.txId='';const key=(x?x.id:g.id+now)+':';
+notify(bid,`“${g.name}” was returned${x&&x.onTime?' on time':''} and is Available again. Please rate ${u.name}.`,{target:u.id,ctx:`Borrowed “${g.name}”`,key:key+'b'});
+notify(u.id,`Rate ${b?b.name:'the borrower'} for returning “${g.name}”.`,{target:bid,ctx:`Lent “${g.name}”`,key:key+'o'});
+UI.dlg=null;save();toast('Marked returned');if(b)openRate(bid,`Lent “${g.name}”`,key+'o');else render()}},
+bell(){UI.dlg={type:'notif'};render()},
+nall(){S.notifs.forEach(n=>{if(n.uid===UID)n.read=true});save();render()},
+nread(id){const n=owns(S.notifs,id);if(n&&n.uid===UID){n.read=true;save();render()}},
+nopen(id){const n=owns(S.notifs,id);if(!n||n.uid!==UID||!n.rate)return;n.read=true;save();if(S.done.includes(n.rate.key+'|'+UID)){toast('Already rated');return render()}openRate(n.rate.target,n.rate.ctx,n.rate.key)},
+star(id){if(UI.dlg&&UI.dlg.type==='rate'){UI.dlg.stars=Number(id);render()}},
+rate(){const d=UI.dlg,tp=d&&prof(d.target),u=me();if(!tp||!u)return;if(!(d.stars>=1))return toast('Pick 1–5 stars');const k=d.key+'|'+u.id;
+if(!S.done.includes(k)){tp.rating=(tp.rating*tp.reviewsCount+d.stars)/(tp.reviewsCount+1);tp.reviewsCount++;tp.feedback.unshift({from:u.id,stars:d.stars,txt:(d.txt||'').trim().slice(0,200),ctx:d.ctx,ts:Date.now()});tp.feedback=tp.feedback.slice(0,30);S.done.push(k);
+notify(tp.id,`${u.name} rated you ${d.stars}★${(d.txt||'').trim()?': “'+d.txt.trim().slice(0,60)+'”':''}`)}
+S.notifs.forEach(n=>{if(n.uid===u.id&&n.rate&&n.rate.key===d.key)n.read=true});UI.dlg=null;save();toast('Thanks for your feedback');render()},
+photo(id){const[a,b]=String(id).split(':'),x=owns(S.tx,a);if(x&&(b==='before'||b==='after')&&x[b]){UI.dlg={type:'photo',src:x[b],title:(b==='before'?'Before Handoff · ':'After Return · ')+x.item};render()}},
+tdone(id){const u=me(),x=owns(S.tutors,id);if(!x||x.authorId!==u.id||!x.joined.length||x.st==='Completed')return;x.st='Completed';
+x.joined.forEach(j=>notify(j,`${u.name} completed the ${x.code} session. Please rate your host.`,{target:u.id,ctx:`${x.code} · ${x.subj}`,key:x.id+':h'+j}));save();openRate(x.joined[0],`${x.code} · ${x.subj}`,x.id+':a'+x.joined[0])},
+gdel(id){const g=owns(S.gear,id);if(!g||g.ownerId!==UID||g.st!=='Available')return;S.gear=S.gear.filter(x=>x.id!==id);save();toast('Listing deleted');render()},
+tsave(){const u=me(),code=val('tf-code').toUpperCase(),subj=val('tf-subj');if(!code||!subj)return toast('Enter the subject code and topic');
+S.tutors.unshift({id:'t'+Date.now(),kind:$('tf-kind').value,college:val('tf-col'),code,subj,desc:val('tf-desc')||subj,authorId:u.id,sched:val('tf-sched')||'Flexible',zone:val('tf-zone'),st:'Open',joined:[]});UI.form=null;save();toast('Published');render()},
+help(id){const u=me(),x=owns(S.tutors,id);if(!x||x.authorId===u.id||x.joined.includes(u.id))return;
+if(x.st==='Completed')return;
+if(x.kind!=='Group Study'&&x.st!=='Open')return toast('Already matched');
+x.st='Matched';x.joined.push(u.id);const th=thread(x.authorId,`${x.code} · ${x.zone}`);post(th,`Hi! I can help / join for ${x.code}: ${x.subj}.`);notify(x.authorId,`${u.name} joined your ${x.code} session.`);UI.tid=th.id;UI.det=true;UI.v='chat';save();toast('Matched — chat opened');render()},
+vsave(){const u=me(),code=val('vf-code').toUpperCase(),title=val('vf-title'),sum=val('vf-sum'),body=val('vf-body'),url=val('vf-url');
+if(!code||!title||!sum||!body)return toast('Fill in code, title, summary and content');if(url&&!safeUrl(url))return toast('Link must start with http:// or https://');
+S.vault.unshift({id:'v'+Date.now(),college:val('vf-col'),code,type:$('vf-type').value,title,authorId:u.id,sum,body,url:url||'',up:[u.id],saved:[]});UI.form=null;save();toast('Uploaded');render()},
+read(id){if(owns(S.vault,id)){UI.reader=id;render()}},print(){window.print()},
+dl(){const v=owns(S.vault,UI.reader);if(!v)return;dlBlob(new Blob([`${v.title}\n${v.college} · ${v.code} · ${v.type}\n${'='.repeat(44)}\n\n${v.body}\n`],{type:'text/plain;charset=utf-8'}),`${v.code.replace(/\s+/g,'')}_${v.title.replace(/[^\w]+/g,'_').slice(0,32)}.txt`);toast('Downloaded .txt')},
+up(id){const v=owns(S.vault,id);if(!v)return;const i=v.up.indexOf(UID);i>=0?v.up.splice(i,1):v.up.push(UID);save();render()},
+bm(id){const v=owns(S.vault,id);if(!v)return;const i=v.saved.indexOf(UID);i>=0?v.saved.splice(i,1):v.saved.push(UID);save();render()},
+cback(){UI.det=false;render()},clr(){UI.q='';UI.col='All';UI.st='All';UI.saved=false;render()},svd(){UI.saved=!UI.saved;render()},phrm(){if(UI.dlg){UI.dlg.photo='';render()}},
+peer(){UI.peer=!UI.peer;if(UI.peer)UI.lk='';render()},
+newth(id){const th=thread(id,val('lk-ctx'));if(th){UI.tid=th.id;UI.det=true;UI.peer=false;UI.lk='';save();render()}},
+prof(id){if(prof(id)){UI.dlg={type:'profile',id};render()}},
+msgsr(id){const p=prof(id);if(!p)return;UI.dlg=null;UI.v='chat';UI.peer=true;UI.lk=p.sr;render()},
+loan(id){UI.v='gear';UI.gt='loans';UI.hl=id;UI.q='';render();scrollTo(0,0)},
+gt(id){UI.gt=id==='loans'?'loans':'browse';UI.hl=null;UI.q='';render()},
+cphoto(id){const th=owns(S.threads,UI.tid),m=th&&th.msgs[Number(id)];if(m&&m.img){UI.dlg={type:'photo',src:m.img,title:'Chat photo'};render()}},
+gmin(){ls.set(GK,GS()==='min'?'open':'min');render()},goff(){ls.set(GK,'off');render()},gon(){ls.set(GK,'open');render()},
+gj(id){if(id==='reg'){UI.tab='reg';UI.modal=true;render()}else if(id==='loans'){UI.v='gear';UI.gt='loans';UI.hl=null;render();scrollTo(0,0)}else if(id==='notif')ACTS.bell();else if(id==='rate'&&UID){UI.dlg={type:'profile',id:UID};render()}},
+th(id){UI.det=true;UI.tid=id;UI.reply=null;UI.draft='';render()},
+chip(id){const th=owns(S.threads,UI.tid);if(!th)return;post(th,id);save();render()},
+send(){const th=owns(S.threads,UI.tid),txt=($('chat-in')||{}).value;if(!th||!txt||!txt.trim())return;
+const r=UI.reply!=null?th.msgs[UI.reply]:null;post(th,txt.trim(),r?{n:r.sid===UID?'You':(prof(r.sid)||{}).name||'Peer',t:String(r.txt||'📷 Photo').slice(0,80)}:null);UI.draft='';UI.reply=null;save();render();const i=$('chat-in');if(i)i.focus()},
+rp(id){UI.reply=Number(id);render();const i=$('chat-in');if(i)i.focus()},rpx(){UI.reply=null;render()},
+rx(id,b){const th=owns(S.threads,UI.tid),m=th&&th.msgs[Number(id)];if(!m)return;const em=b.dataset.em;
+if(!m.rx||typeof m.rx!=='object'||Array.isArray(m.rx))m.rx={};const a=A(m.rx[em]),i=a.indexOf(UID);i>=0?a.splice(i,1):a.push(UID);m.rx[em]=a;save();render()}};
+
+document.addEventListener('click',ev=>{
+if(ev.target.id==='modal'){ACTS.close();return}
+const b=ev.target.closest('[data-act]');if(!b)return;const f=ACTS[b.dataset.act];if(f)f(b.dataset.id,b)});
+document.addEventListener('input',ev=>{const id=ev.target.id;
+if(id==='srch'){UI.q=ev.target.value;const r=$('results');if(r&&me())r.innerHTML=UI.v==='gear'?gearList():UI.v==='tutors'?tutorList():vaultList()}
+else if(id==='chat-in')UI.draft=ev.target.value;
+else if(id==='rate-txt'&&UI.dlg)UI.dlg.txt=ev.target.value;
+else if(id==='lk-sr'){const d=ev.target.value.replace(/\D/g,'').slice(0,7),v=d.length>2?d.slice(0,2)+'-'+d.slice(2):d;ev.target.value=v;UI.lk=v;const r=$('lk-res');if(r)r.innerHTML=lookupHtml(v)}});
+document.addEventListener('keydown',ev=>{
+if(ev.key==='Enter'&&ev.target.id==='chat-in'&&!ev.isComposing){ev.preventDefault();ACTS.send()}
+else if(ev.key==='Escape'&&(UI.modal||UI.reader||UI.dlg))ACTS.close();
+else if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('pl')){ev.preventDefault();ev.target.click()}
+else if(ev.key==='Tab'&&$('modal').className==='on'){const f=[...$('modal').querySelectorAll('button,input:not([type=file]),textarea,select,[tabindex="0"],a[href]')].filter(x=>!x.disabled);if(f.length){const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}}});
+document.addEventListener('change',ev=>{const el=ev.target;
+if(el.id==='top-lang')ACTS.lang(el.value);
+else if(el.dataset&&el.dataset.ck!=null&&UI.dlg)UI.dlg.chk[Number(el.dataset.ck)]=el.checked?1:0;
+else if(el.id==='ph-in'&&el.files[0]&&UI.dlg){shrink(el.files[0],url=>{if(!UI.dlg)return;UI.dlg.photo=url;render()});el.value=''}
+else if(el.id==='chat-ph'&&el.files[0]){const f=el.files[0];el.value='';shrink(f,url=>{const th=owns(S.threads,UI.tid);if(!th)return;post(th,'',null,url);save();render()})}
+else if(el.id==='r-col'||el.id==='s-col'){const p=$(el.id==='r-col'?'r-prog':'s-prog');if(p)p.innerHTML=progOpts(el.value)}
+else if(el.id==='import-file'&&el.files[0]){const rd=new FileReader();rd.onload=()=>{try{const c=clean(JSON.parse(rd.result));if(!c)throw 0;c.profiles.forEach(p=>{if(!p.pin){const o=prof(p.id);if(o)p.pin=o.pin}});S=c;if(!prof(UID))setUser(S.lastUser&&prof(S.lastUser)?S.lastUser:S.profiles[0].id);save();toast('Imported backup');render()}catch{toast('Invalid JSON backup')}};rd.readAsText(el.files[0]);el.value=''}});
+
+/* Cross-tab sync: shared campus data, per-tab login session */
+window.addEventListener('storage',ev=>{
+if(ev.key===KEY&&ev.newValue){try{const c=clean(JSON.parse(ev.newValue));if(c){S=c;if(UID&&!prof(UID))UID=null;render()}}catch{}}
+else if(ev.key===TK&&ev.newValue){TH=ev.newValue;render()}
+else if(ev.key===LK&&D[ev.newValue]){LANG=ev.newValue;render()}});
+
+/* Live countdown ticker */
+setInterval(()=>document.querySelectorAll('[data-due]').forEach(el=>{
+const d=Number(el.dataset.due)-Date.now(),od=d<=0;el.textContent=(od?t('over')+' +':'')+hms(d);el.classList.toggle('od',od)}),1000);
+
+if(UID&&!prof(UID))UID=null;
+checkDue();applyTheme();render();setInterval(checkDue,3e4);
+</script>
+</body>
+</html>
